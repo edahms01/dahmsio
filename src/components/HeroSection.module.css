@@ -29,9 +29,11 @@
   align-items: start;
 }
 
-/* About only: wider text column so "Global experience. / Local focus." breaks cleanly. */
+/* About only: wider text column so "Global experience," stays on the headline's first line at the
+   max clamp size (80px); at 1.2fr it was about 10px too narrow from roughly 1400px up and the
+   line broke after "Global". */
 .heroWide {
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 1.25fr 0.75fr;
 }
 
 .heroText {
