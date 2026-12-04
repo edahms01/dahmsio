@@ -10,9 +10,9 @@ export const META = {
 export const HERO = {
   eyebrow: "Data & Tech Consulting",
   heroPrefix: "Strategy, vision, and talent that become",
-  heroAccent: "part of your business",
+  heroAccent: "part of your team",
   heroSubcopy:
-    "Some problems need a decision made. Others need someone to do the work. We can help with both, working inside your business the way it already runs.",
+    "Strategy and vision, leadership, and technical talent: each available on its own or together as one large project, fully embedded as part of your team.",
   primaryCtaLabel: "Scope a consulting project",
 };
 
