@@ -12,7 +12,7 @@ export const HERO = {
   heroPrefix: "Strategy, vision, and talent that become",
   heroAccent: "part of your team",
   heroSubcopy:
-    "Some problems need a decision made. Others need someone to do the work. We can help with both, working inside your business the way it already runs.",
+    "We assess where you stand, shape the strategy and vision, and bring in the talent to carry it out, working alongside your team.",
   primaryCtaLabel: "Scope a consulting project",
 };
 
