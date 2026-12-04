@@ -12,7 +12,7 @@ export const HERO = {
   heroPrefix: "Strategy, vision, and talent that become",
   heroAccent: "part of your team",
   heroSubcopy:
-    "We assess where you stand, shape the strategy and vision, and bring in the talent to carry it out, working alongside your team.",
+    "Strategy and vision, leadership, and technical talent: each available on its own or together as one large project, fully embedded as part of your team.",
   primaryCtaLabel: "Scope a consulting project",
 };
 
