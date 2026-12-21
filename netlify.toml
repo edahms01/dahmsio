@@ -22,6 +22,18 @@
 [[plugins]]
   package = "netlify-plugin-submit-sitemap"
 
+# /in sends visitors to another host. A 302 is a plain browser redirect, so no traffic passes
+# through Netlify. Keep it above the /* 404 rule: the first matching rule wins.
+[[redirects]]
+  from = "/in"
+  to = "https://erics-mac-mini.tail904c52.ts.net/"
+  status = 302
+
+[[redirects]]
+  from = "/in/"
+  to = "https://erics-mac-mini.tail904c52.ts.net/"
+  status = 302
+
 [[redirects]]
   from = "/*"
   to = "/404/index.html"
