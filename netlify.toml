@@ -36,13 +36,13 @@
 
 [[redirects]]
   from = "/myths"
-  to = "/demos/gods-heroes-and-monsters/app/index.html"
-  status = 200
+  to = "/demos/gods-heroes-and-monsters/"
+  status = 302
 
 [[redirects]]
   from = "/myths/"
-  to = "/demos/gods-heroes-and-monsters/app/index.html"
-  status = 200
+  to = "/demos/gods-heroes-and-monsters/"
+  status = 302
 
 [[redirects]]
   from = "/*"
