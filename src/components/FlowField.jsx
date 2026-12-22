@@ -108,7 +108,7 @@ function step(ctx, st, t, rgb) {
         p.life = 90 + Math.random() * 240;
       }
     }
-    ctx.strokeStyle = pass ? `rgba(${rgb},0.8)` : "rgba(238,234,223,0.24)";
+    ctx.strokeStyle = pass ? `rgba(${rgb},0.35)` : "rgba(238,234,223,0.14)";
     ctx.lineWidth = pass ? 1.2 : 0.8;
     ctx.stroke();
   }

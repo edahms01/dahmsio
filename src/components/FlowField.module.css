@@ -5,6 +5,8 @@
   height: 100%;
   display: block;
   pointer-events: none;
+  /* Matte effect: dims the whole field so it sits behind text. 0.6 = 40% drop. */
+  opacity: 0.6;
 }
 
 .hero {
