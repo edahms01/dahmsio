@@ -123,9 +123,7 @@ export default function About() {
           <div className="eyebrow">{FOUNDERS_NOTE.eyebrow}</div>
         </Reveal>
         <Reveal className={styles.foundersNoteGrid}>
-          <AppWindowMockup filename={HEADSHOT.filename} className={styles.headshotWindow}>
-            <img src={HEADSHOT.src} alt={HEADSHOT.alt} className={styles.headshotImage} />
-          </AppWindowMockup>
+          <img src={HEADSHOT.src} alt={HEADSHOT.alt} className={styles.headshotImage} />
           <div>
             <h2 className={`${styles.subheading} ${styles.subheadingFlush}`}>{FOUNDERS_NOTE.heading}</h2>
             {/* Letter treatment: a quote-style left border sets the founder's first-person

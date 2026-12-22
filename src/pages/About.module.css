@@ -118,7 +118,7 @@
    section on the page uses. */
 
 /* Text column widened at the photo column's expense (0.85fr/1.15fr, tighter 44px gap) so the
-   letter gets more room now that the photo itself has shrunk (see .headshotWindow) — the
+   letter gets more room now that the photo itself has shrunk (see .headshotImage) — the
    photo still centers within its own column, just no longer exactly on the page's true left
    half; a deliberate trade for a wider text column, per Eric's call. */
 .foundersNoteGrid {
@@ -168,23 +168,14 @@
   margin-bottom: 0;
 }
 
-/* AppWindowMockup's .window already supplies the border/glow/rounded-corner frame that
-   matches the rest of the site's mockups (see the graphics on About's hero and
-   Data/Technology/Consulting) — this just fills that frame with the photo itself.
-   overflow:hidden on .window clips it to the window's rounded corners, so no separate
-   border-radius is needed here. */
+/* Plain photo, no window chrome. 45% of its grid column, centered via margin auto. */
 .headshotImage {
   display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-}
-
-/* 45% width (60% * 0.75 — a further 25% reduction on top of the earlier 20% cut). Still
-   centered within its own grid column via margin auto. */
-.headshotWindow {
   width: 45%;
   margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
 }
 
 @media (max-width: 900px) {
