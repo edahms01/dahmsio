@@ -10,3 +10,12 @@
   opacity: 1;
   transform: none;
 }
+
+/* Never hidden under reduced motion, even before the page's JavaScript has run. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
