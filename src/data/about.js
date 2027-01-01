@@ -12,7 +12,7 @@ export const META = {
   path: ROUTE_PATHS.about,
   title: "About | DahmsIO",
   description:
-    "DahmsIO brings enterprise-grade data, technology, and AI to businesses of any size. Founded by Eric Dahms and backed by a network of specialists.",
+    "DahmsIO brings data, technology, and AI expertise to businesses of any size. Founded by Eric Dahms and backed by a network of specialists.",
 };
 
 export const HERO = {
@@ -24,12 +24,9 @@ export const HERO = {
   primaryCtaLabel: "Get in touch",
 };
 
-// Hero mockup — OrbitNetworkMockup, ported from the Claude Design hero graphic (project
-// a37bbdf4, About.dc.html): orbiting nodes firing inward toward a pulsing center hub,
-// visualizing the "Global experience, applied to your business." headline. Purely illustrative,
-// so the only page-specific data is the app-window filename.
+// Hero mockup: GlobeMockup, the headline as a picture.
 export const MOCKUP = {
-  filename: "applied-experience.io",
+  alt: "A globe made of small squares. Lines from places around the world lead to one solid square in the center.",
 };
 
 export const BACKGROUND = {
@@ -50,22 +47,44 @@ export const HOW_WE_WORK = {
     "Very few people are expert in infrastructure, data science, software engineering, and product development combined. We build each team from a vetted network of specialists, chosen for the work in front of us. You get the right people for the problem, and one person accountable for the whole project.",
 };
 
-// Text content for BenchNetworkMockup (the "bench of specialists -> engagement partner hub -> You" graphic
-// in HOW_WE_WORK's section). Layout (x/y coordinates, stroke colors) stays a local constant
-// in the component itself since that's presentation, not copy; only the labels live here.
-export const BENCH_NETWORK = {
-  filename: "experts.io",
+// "Our network" graphic: PartnerNetworkMockup. The order of the specialists sets where each sits.
+// `needed` ones have a solid line to the partner; the rest are dashed.
+export const NETWORK = {
   specialists: [
-    { code: "DS", line1: "Data", line2: "Scientist" },
-    { code: "CL", line1: "Cloud", line2: "Architect" },
-    { code: "BE", line1: "Backend", line2: "Engineer" },
-    { code: "UX", line1: "UX", line2: "Designer" },
-    { code: "SC", line1: "Security", line2: "Specialist" },
-    { code: "DO", line1: "DevOps", line2: "Engineer" },
+    { name: ["Data", "Scientist"], needed: true },
+    { name: ["Cloud", "Architect"], needed: false },
+    { name: ["Backend", "Engineer"], needed: true },
+    { name: ["UX", "Designer"], needed: false },
+    { name: ["Security", "Specialist"], needed: true },
+    { name: ["DevOps", "Engineer"], needed: false },
   ],
-  hub: { badge: "EP", title: "Engagement Partner", subtitle: ["Your single", "point of contact"] },
-  chip: ["Discovery · Vision", "Strategy · Roadmap"],
+  hub: { title: "Engagement Partner", subtitle: ["Your single", "point of contact"] },
   youLabel: "You",
+  alt: "An engagement partner searches a network of specialists and brings in the ones a project needs: here, a data scientist, a backend engineer, and a security specialist. You deal with one person, the engagement partner.",
+};
+
+// Ordered from smallest commitment to largest.
+export const WORKING_TOGETHER = {
+  eyebrow: "Working together",
+  heading: "Three ways to work with us.",
+  models: [
+    {
+      title: "Advisory",
+      description:
+        "We assess where you stand, find what's holding the business back, and give you a roadmap. Run it yourself or bring it back to us.",
+    },
+    {
+      title: "Project",
+      description:
+        "We design, build, and hand over a finished system, with the documentation your team needs to run it.",
+    },
+    {
+      title: "Ongoing partner",
+      description:
+        "We act as your data and technology department, with a set number of hours each month for maintenance, improvements, and new work.",
+    },
+  ],
+  note: "You can start with one and move to another as your needs change.",
 };
 
 export const HEADSHOT = {

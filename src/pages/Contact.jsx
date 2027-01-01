@@ -5,16 +5,14 @@ import JsonLd from "../components/JsonLd.jsx";
 import HeroSection, { HeroEyebrow, HeroHeading, HeroLede, HeroActions } from "../components/HeroSection.jsx";
 import PrimaryButton from "../components/PrimaryButton.jsx";
 import Reveal from "../components/Reveal.jsx";
-import AppWindowMockup from "../components/mockups/AppWindowMockup.jsx";
-import MessageMockup from "../components/mockups/MessageMockup.jsx";
-import FaqAccordion from "../components/FaqAccordion.jsx";
-import CapabilityCard from "../components/CapabilityCard.jsx";
+import EmailMockup from "../components/mockups/EmailMockup.jsx";
 import { CONTACT_EMAIL, CONTACT_MAILTO } from "../data/site.js";
 import {
   META,
   HERO,
   MOCKUP,
   FORM_INTRO,
+  FORM_INTRO_EMAIL,
   FIELDS,
   BUSINESS_INFO_HEADING,
   PROJECT_DETAILS_HEADING,
@@ -25,10 +23,6 @@ import {
   SUCCESS,
   HONEYPOT_LABEL,
   ERROR_TEXT,
-  ENGAGEMENT,
-  FAQ_EYEBROW,
-  FAQ_HEADING,
-  FAQ,
 } from "../data/contact.js";
 import { buildBreadcrumbSchema } from "../utils/schema.js";
 import styles from "./Contact.module.css";
@@ -147,11 +141,7 @@ export default function Contact() {
       <PageMeta {...META} />
       <JsonLd data={buildBreadcrumbSchema(META.path)} />
       <HeroSection
-        mockup={
-          <AppWindowMockup filename={MOCKUP.filename}>
-            <MessageMockup thread={MOCKUP.thread} steps={MOCKUP.steps} />
-          </AppWindowMockup>
-        }
+        mockup={<EmailMockup {...MOCKUP} />}
       >
         <HeroEyebrow>{HERO.eyebrow}</HeroEyebrow>
         <HeroHeading prefix={HERO.heroPrefix} accent={HERO.heroAccent} />
@@ -193,7 +183,9 @@ export default function Contact() {
               </p>
 
               <p className={styles.formIntro}>
-                {FORM_INTRO} <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
+                {FORM_INTRO}
+                <br />
+                {FORM_INTRO_EMAIL} <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
               </p>
 
               <div className={styles.group}>
@@ -239,32 +231,6 @@ export default function Contact() {
             </form>
           </Reveal>
         )}
-      </section>
-
-      <section className={styles.engagementSection}>
-        <Reveal>
-          <div className="eyebrow" style={{ marginBottom: 14 }}>
-            {ENGAGEMENT.eyebrow}
-          </div>
-          <h2 className="sectionHeading">{ENGAGEMENT.heading}</h2>
-        </Reveal>
-        <Reveal className={styles.engagementGrid}>
-          {ENGAGEMENT.models.map((model) => (
-            <CapabilityCard key={model.title} {...model} className={styles.engagementCard} />
-          ))}
-        </Reveal>
-      </section>
-
-      <section className={styles.faqSection}>
-        <Reveal duration={900}>
-          <div className="eyebrow" style={{ marginBottom: 14 }}>
-            {FAQ_EYEBROW}
-          </div>
-          <div className={styles.split}>
-            <h2 className="sectionHeading">{FAQ_HEADING}</h2>
-            <FaqAccordion items={FAQ} />
-          </div>
-        </Reveal>
       </section>
     </Layout>
   );

@@ -81,7 +81,8 @@ export default function Home() {
         <Reveal className={styles.operatingPrinciples} as="ul">
           {PRINCIPLES.items.map((item) => (
             <li key={item.lead} className={styles.operatingPrinciple}>
-              <span className={styles.operatingPrincipleLead}>{item.lead}</span> {item.body}
+              <h3 className={styles.operatingPrincipleLead}>{item.lead}</h3>
+              <p>{item.body}</p>
             </li>
           ))}
         </Reveal>

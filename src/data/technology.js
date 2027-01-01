@@ -8,7 +8,7 @@ export const META = {
 };
 
 export const HERO = {
-  eyebrow: "Tech Implementation",
+  eyebrow: "Technology",
   heroPrefix: "Technology that closes the",
   heroAccent: "gaps in your business",
   heroSubcopy:
@@ -16,10 +16,16 @@ export const HERO = {
   primaryCtaLabel: "Scope a tech project",
 };
 
+// Hero mockup: LogoFlowMockup. The logo as a diagram: one order moving through the business in
+// sequence. Systems run clockwise from the top left.
 export const MOCKUP = {
-  filename: "integration.ts",
-  terminalCommand: "$ npm run deploy",
-  terminalResult: "✓ Build complete, deployed to production",
+  systems: [
+    { name: "Online store", result: "Order received" },
+    { name: "Inventory", result: "Stock reserved" },
+    { name: "Fulfillment", result: "Order packed" },
+    { name: "Accounting", result: "Invoice sent" },
+  ],
+  alt: "The DahmsIO logo as a diagram: four business systems joined by one in the center. An order arrives from the online store, stock is reserved in inventory, the order is packed in fulfillment, and the invoice is sent from accounting.",
 };
 
 // Sub-service accordion — replaces the old CAPABILITIES block (subservice-expansion-plan-v6,

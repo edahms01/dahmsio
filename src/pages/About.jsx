@@ -5,23 +5,23 @@ import HeroSection, { HeroEyebrow, HeroHeading, HeroLede, HeroActions } from "..
 import PrimaryButton from "../components/PrimaryButton.jsx";
 import Reveal from "../components/Reveal.jsx";
 import ClosingSection from "../components/ClosingSection.jsx";
-import AppWindowMockup from "../components/mockups/AppWindowMockup.jsx";
-import OrbitNetworkMockup from "../components/mockups/OrbitNetworkMockup.jsx";
-import BenchNetworkMockup from "../components/mockups/BenchNetworkMockup.jsx";
+import GlobeMockup from "../components/mockups/GlobeMockup.jsx";
+import PartnerNetworkMockup from "../components/mockups/PartnerNetworkMockup.jsx";
 import {
   META,
   HERO,
   MOCKUP,
   BACKGROUND,
   HOW_WE_WORK,
-  BENCH_NETWORK,
+  NETWORK,
+  WORKING_TOGETHER,
   HEADSHOT,
   FOUNDERS_NOTE,
   CTA,
 } from "../data/about.js";
 import { buildBreadcrumbSchema } from "../utils/schema.js";
 // The hero and closing section are shared components; the sections in between (Background, Our
-// network, Founder's Note) are custom to About. See About.module.css.
+// network, Working together, Founder's Note) are custom to About. See About.module.css.
 import styles from "./About.module.css";
 
 export default function About() {
@@ -32,11 +32,7 @@ export default function About() {
 
       <HeroSection
         wide
-        mockup={
-          <AppWindowMockup filename={MOCKUP.filename}>
-            <OrbitNetworkMockup />
-          </AppWindowMockup>
-        }
+        mockup={<GlobeMockup {...MOCKUP} />}
       >
         <HeroEyebrow>{HERO.eyebrow}</HeroEyebrow>
         <HeroHeading prefix={HERO.heroPrefix} accent={HERO.heroAccent} />
@@ -86,13 +82,32 @@ export default function About() {
             </h2>
             <p className={styles.sectionText}>{HOW_WE_WORK.paragraph}</p>
           </div>
-          <AppWindowMockup filename={BENCH_NETWORK.filename}>
-            <BenchNetworkMockup {...BENCH_NETWORK} />
-          </AppWindowMockup>
+          <PartnerNetworkMockup {...NETWORK} />
         </Reveal>
       </section>
 
-      {/* Section 3 — Founder's Note: the one deliberate first-person-voice exception, paired with
+      {/* Section 3 — Working together */}
+      <section className={styles.section}>
+        <Reveal>
+          <div className="eyebrow" style={{ marginBottom: 14 }}>
+            {WORKING_TOGETHER.eyebrow}
+          </div>
+          <h2 className="sectionHeading oneLine">{WORKING_TOGETHER.heading}</h2>
+        </Reveal>
+        <Reveal>
+          <ul className={styles.models}>
+            {WORKING_TOGETHER.models.map((model) => (
+              <li key={model.title} className={styles.model}>
+                <h3 className={styles.modelTitle}>{model.title}</h3>
+                <p>{model.description}</p>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.modelsNote}>{WORKING_TOGETHER.note}</p>
+        </Reveal>
+      </section>
+
+      {/* Section 4 — Founder's Note: the one deliberate first-person-voice exception, paired with
           the headshot. Photo left, letter right, so it alternates with Our network above. */}
       <section className={styles.section}>
         <Reveal style={{ marginBottom: 28 }}>

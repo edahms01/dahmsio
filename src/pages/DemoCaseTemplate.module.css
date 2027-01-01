@@ -139,8 +139,7 @@
   color: var(--text);
 }
 
-/* Key features — flat lead/body list, no card chrome (deliberately not CapabilityCard, which
-   is for a grid of distinct items). Same disc-list treatment as Home's
+/* Key features — flat lead/body list, no card chrome. Same disc-list treatment as Home's
    .operatingPrinciples, including the list-style-position:inside note there. */
 .features {
   list-style: disc;

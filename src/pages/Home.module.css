@@ -105,9 +105,22 @@
 
 .servicesGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 64px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 56px;
+}
+
+/* Four across only fits at the full content width. Two across on tablets, one on phones. */
+@media (max-width: 1199px) {
+  .servicesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .servicesGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Cards in a row can have different bullet counts, so the Reveal wrapper
@@ -116,12 +129,7 @@
   height: 100%;
 }
 
-/* "What you can count on" — same section shell as .services; the list below is the Operating
-   Principles treatment moved over from About (a flat two-column disc list, no card chrome).
-   global.css resets `ul { list-style: none }` site-wide, so the list needs its own explicit
-   list-style. list-style-position:inside because outside markers on grid items don't reserve
-   consistent gutter space — inside keeps each bullet flush with its own column. Grid, not CSS
-   columns, for predictable left/right pairing. */
+/* Same section shell as .services, with a flat two-column list: each lead sits above its text. */
 .principles {
   position: relative;
   z-index: 10;
@@ -131,26 +139,33 @@
 }
 
 .operatingPrinciples {
-  list-style: disc;
-  list-style-position: inside;
   margin: 64px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 40px;
-  row-gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 48px;
 }
 
 .operatingPrinciple {
-  font-size: clamp(16px, 1.6vw, 18px);
+  font-size: 16px;
   color: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.65;
+}
+
+.operatingPrinciple p {
+  max-width: 52ch;
+  margin: 8px 0 0;
+  text-wrap: pretty;
 }
 
 .operatingPrincipleLead {
   font-family: var(--fd);
-  font-weight: 600;
+  font-weight: 520;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--text);
+  margin: 0;
 }
 
 .methodology {
@@ -205,7 +220,6 @@
     padding-bottom: 100px;
   }
 
-  .servicesGrid,
   .methodologyGrid {
     grid-template-columns: minmax(0, 1fr);
   }

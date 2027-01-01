@@ -8,7 +8,7 @@ export const META = {
 };
 
 export const HERO = {
-  eyebrow: "Data & Tech Consulting",
+  eyebrow: "Consulting",
   heroPrefix: "Strategy, vision, and talent that become",
   heroAccent: "part of your team",
   heroSubcopy:
@@ -16,31 +16,13 @@ export const HERO = {
   primaryCtaLabel: "Scope a consulting project",
 };
 
-// Hero mockup — RoadmapMockup, ported from the Claude Design hero graphic (project
-// a37bbdf4, Consulting.dc.html): a four-stage engagement timeline (Discover -> Plan -> Refine
-// -> Deliver) sitting above the current-sprint/columns block, replacing the prior
-// sprint-board-only KanbanMockup. Stage 3 updated from "Embed" to "Refine" to match the
-// Advisory pipeline's new step 03 (see PIPELINE below) — the old label no longer matched
-// once the pipeline was replaced.
+// Hero mockup: AlignedLayersMockup, top layer first.
 export const MOCKUP = {
-  filename: "roadmap.io",
-  headerLabel: "ROADMAP",
-  progressPercent: 62,
-  stages: [
-    { label: "Discover", state: "done" },
-    { label: "Plan", state: "done" },
-    { label: "Refine", state: "current" },
-    { label: "Deliver", state: "upcoming" },
-  ],
-  sprintLabel: "CURRENT SPRINT",
-  sprintName: "Sprint 14 · Refine phase",
-  status: "On track",
-  progress: 60,
-  progressLabel: "Day 6 of 10",
-  columns: [
-    { title: "TO DO", item: "Stakeholder review", variant: "default" },
-    { title: "IN PROGRESS", item: "Roadmap v2", variant: "active" },
-    { title: "DONE", item: "Discovery", variant: "done" },
+  layers: [
+    { title: "Vision", text: "Where you're going" },
+    { title: "Strategy", text: "How you get there" },
+    { title: "Leadership", text: "Who steers it" },
+    { title: "Talent", text: "Who makes it happen" },
   ],
 };
 

@@ -19,25 +19,31 @@ export const HERO = {
   primaryCtaLabel: "Scope an AI project",
 };
 
-// Hero mockup: RequestFlowMockup. A customer request is handled by AI, which drafts a quote
-// and waits for a person to approve it. The figures are illustrative and add up.
+// Hero mockup: RequestFlowMockup. A cleaning company's customer asks for a quote, and the
+// conversation runs down the process to a booked job. The figures are illustrative and add up.
 export const MOCKUP = {
-  filename: "quote_request.flow",
-  label: "NEW REQUEST",
-  message: "Can you quote 40 units for delivery by the 14th?",
-  steps: ["Read the request", "Checked stock and pricing", "Drafted the quote"],
+  stages: [
+    "Customer asks for a quote",
+    "AI does the work",
+    "Human gives final approval",
+    "Customer confirms",
+    "AI books the job",
+  ],
+  request: "Can you quote weekly cleaning for our new office, starting on the 14th?",
+  steps: ["Read the request", "Checked the crew schedule", "Priced the job and drafted the quote"],
   draft: {
-    label: "DRAFT QUOTE",
-    message: "Hi Sam, all 40 units are in stock and can be with you by the 12th.",
+    message: "Hi Sam, our Tuesday crew can start on the 14th.",
     lines: [
-      { item: "40 units at $96", amount: "$3,840" },
-      { item: "Delivery", amount: "$120" },
+      { item: "4 weekly visits at $240", amount: "$960" },
+      { item: "First-visit deep clean", amount: "$180" },
     ],
-    total: { item: "Total", amount: "$3,960" },
+    total: { item: "First month", amount: "$1,140" },
   },
-  status: "Waiting for your approval",
-  action: "Approve and send",
-  alt: "A customer asks for a quote. AI reads the request, checks stock and pricing, and drafts a quote with a reply and a total, then waits for a person to approve it before it's sent.",
+  waiting: { status: "Waiting for your approval", action: "Approve and send" },
+  approved: "Approved and sent",
+  confirmation: "That works for us. See you on the 14th!",
+  followUp: ["Added the visits to the crew's calendar", "Sent Sam a booking confirmation", "Scheduled the first invoice"],
+  label: "Example: a cleaning company's quote request, from first message to booked job",
 };
 
 export const SUBSERVICE_GROUPS = [

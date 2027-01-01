@@ -1,7 +1,6 @@
 import InteriorPageTemplate from "./InteriorPageTemplate.jsx";
 import PageMeta from "../components/PageMeta.jsx";
-import AppWindowMockup from "../components/mockups/AppWindowMockup.jsx";
-import RoadmapMockup from "../components/mockups/RoadmapMockup.jsx";
+import AlignedLayersMockup from "../components/mockups/AlignedLayersMockup.jsx";
 import {
   META,
   HERO,
@@ -20,11 +19,7 @@ export default function Consulting() {
       <InteriorPageTemplate
         {...HERO}
         breadcrumbPath={META.path}
-        mockup={
-          <AppWindowMockup filename={MOCKUP.filename}>
-            <RoadmapMockup {...MOCKUP} />
-          </AppWindowMockup>
-        }
+        mockup={<AlignedLayersMockup {...MOCKUP} />}
         subserviceGroups={SUBSERVICE_GROUPS}
         pipelineEyebrow={PIPELINE_EYEBROW}
         pipelineHeading={PIPELINE_HEADING}

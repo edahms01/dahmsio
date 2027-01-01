@@ -41,13 +41,16 @@ jargon. Assume the reader knows their problem, not the technology that fixes it.
 ## Positioning
 
 - Visionary line (Home H1, title, footer tagline): "Where innovation meets intelligence."
-- Positioning line (Home hero subline; echoed in meta descriptions and the About hero):
-  "We bring enterprise-grade data, technology, and AI to businesses of any size, scoped and
-  priced to fit your goals."
+- Home hero subline: "We partner with ambitious leaders to design and build the next evolution of
+  their business, driving growth, resilience, and lasting competitive advantage." Deliberately
+  in a management-consultancy register; the sections below it stay plain and practical.
+- Positioning line (echoed in meta descriptions and the About hero):
+  "DahmsIO helps businesses of any size move forward with data, technology, AI, and
+  consulting, scoped and priced to fit your goals."
 - Three supporting points, each with proof on the site:
-  1. One lead, the right specialists (About "Our network", Home principles).
-  2. Plain English, scope and price agreed up front (Home principles, Contact FAQ).
-  3. What we build, you own (Home principles, Contact engagement models).
+  1. One lead, the right specialists (About "Our network").
+  2. Plain English, scope and price agreed up front (Home principles).
+  3. What we build, you own (Home principles).
 - "Innovation" and "intelligence" echoes: tie each to something concrete. Intelligence =
   numbers you can make decisions from (Data side). Innovation = new software and AI put to
   work (Technology side). Current placements: Data intro and Data CTA, Technology hero
@@ -96,12 +99,12 @@ shipping. Hard rules:
 - Everything starts at the same left edge. No centered section headings or text (the 404 page is
   the one exception). Variety comes from what sits to the right:
   1. Heading left, text right (Steer, the closing section).
-  2. Text left, list, or graphic right (services, How we work, Our network, FAQ).
+  2. Text left, list, or graphic right (services, How we work, Our network).
   3. Heading left, full-width cards or columns below (step cards, Home services).
 - Two-column sections use `--split-columns` and `--split-gap` (`theme.css`), so right-hand
   columns line up. What sits on the right lines up with the top of the heading, never the
   eyebrow: put the eyebrow in its own row above the grid, and use `--beside-heading-*`. Graphics and photos can swap sides (Founder's Note).
-- Every page ends with `ClosingSection`. Don't turn it back into a large centered banner.
+- Every page except Contact (which ends with its form) and the 404 ends with `ClosingSection`. Don't turn it back into a large centered banner.
 
 ## Scope guardrails
 

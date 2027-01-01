@@ -15,7 +15,7 @@ export default function ClosingSection({ heading, text, buttonLabel, buttonTo = 
       <FlowField variant="cta" className={styles.canvas} />
       <Reveal className={styles.inner}>
         {/* Eyebrow sits above the grid so the text lines up with the top of the heading. */}
-        <div className="eyebrow">Get in touch</div>
+        <div className="eyebrow">Contact</div>
         <div className={styles.grid}>
           <h2 className={`sectionHeading ${styles.heading}`}>{heading}</h2>
           <div>

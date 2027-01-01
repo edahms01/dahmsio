@@ -1,6 +1,5 @@
 import InteriorPageTemplate from "./InteriorPageTemplate.jsx";
 import PageMeta from "../components/PageMeta.jsx";
-import AppWindowMockup from "../components/mockups/AppWindowMockup.jsx";
 import DashboardMockup from "../components/mockups/DashboardMockup.jsx";
 import {
   META,
@@ -20,11 +19,7 @@ export default function Data() {
       <InteriorPageTemplate
         {...HERO}
         breadcrumbPath={META.path}
-        mockup={
-          <AppWindowMockup filename={MOCKUP.filename}>
-            <DashboardMockup {...MOCKUP} />
-          </AppWindowMockup>
-        }
+        mockup={<DashboardMockup {...MOCKUP} />}
         subserviceGroups={SUBSERVICE_GROUPS}
         pipelineEyebrow={PIPELINE_EYEBROW}
         pipelineHeading={PIPELINE_HEADING}

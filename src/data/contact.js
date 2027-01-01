@@ -7,31 +7,34 @@ export const META = {
 };
 
 export const HERO = {
-  eyebrow: "Get In Touch",
+  eyebrow: "Contact",
   heroPrefix: "Let's talk about your",
   heroAccent: "next steps",
   heroSubcopy: "You don't need to have the answer yet. Tell us what you're dealing with, and we'll take it from there.",
   primaryCtaLabel: "Jump to the form",
 };
 
+// Hero graphic: EmailMockup. No response-time claim (deliberately dropped per Eric's review, as it's
+// not a promise we want to make).
 export const MOCKUP = {
-  filename: "hello@dahms.io",
-  thread: [
-    { from: "them", text: "Hi, our weekly reports take days to pull together and never match. Where would you start?" },
-    {
-      from: "us",
-      text: "A specialist will follow up shortly to walk through it with you.",
-      meta: "✓✓ Delivered",
-    },
+  photo: "/founder-avatar.jpg",
+  from: "Eric Dahms",
+  role: "Founder, DahmsIO",
+  subject: "Re: Our weekly reports",
+  reply: [
+    "Hi Sam,",
+    "Thanks for getting in touch. When reports don't match, the numbers are often coming from different places, so I'd start there.",
   ],
-  // "What happens next" steps, replacing the old stats row — reads as a natural continuation
-  // of the chat thread above it instead of three disconnected facts. No response-time claim
-  // (deliberately dropped per Eric's review — not a promise we want to make).
-  steps: ["You send a message", "A specialist will respond", "We map out a plan with you"],
+  question: { before: "Are you available for a call ", time: "Wednesday at 2pm", after: "?" },
+  quote: {
+    from: "You wrote:",
+    text: "Hi, our weekly reports take days to pull together and never match. Where would you start?",
+  },
+  alt: "An email reply from Eric Dahms, founder of DahmsIO. You asked where to start with weekly reports that take days and never match. The reply suggests starting with where the numbers come from, and asks if you're available for a call on Wednesday at 2pm.",
 };
 
-export const FORM_INTRO =
-  "Send us a message about your business problem, goal, or idea, and a specialist will be in touch. If you'd rather email, write to us at";
+export const FORM_INTRO = "Send us a message about your business goals, and a partner will be in touch.";
+export const FORM_INTRO_EMAIL = "If you'd rather email, write to us at";
 
 export const FIELDS = {
   companyName: { name: "companyName", label: "Company Name", required: true, type: "text" },
@@ -48,7 +51,7 @@ export const FIELDS = {
     label: "Services You're Interested In",
     required: false,
     type: "checkboxGroup",
-    options: ["Data Intelligence", "Tech Implementation", "AI Services", "Data & Tech Consulting"],
+    options: ["Data", "Technology", "AI", "Consulting"],
   },
   budget: {
     name: "budget",
@@ -99,63 +102,3 @@ export const HONEYPOT_LABEL = "Don't fill this out if you're human:";
 // Trailing text before the mailto link, same pattern as FORM_INTRO (plain string, link and
 // closing period appended in JSX).
 export const ERROR_TEXT = "Something went wrong sending that. Try again, or email us directly at";
-
-// Engagement models — moved here from About (was HOW_WE_WORK.engagement*). Same shape as
-// CapabilityCard's props (title/description), so these render like the capability cards on
-// Data/Technology/Consulting rather than a bespoke treatment.
-export const ENGAGEMENT = {
-  eyebrow: "Engagement models",
-  heading: "Four ways to work together",
-  models: [
-    {
-      title: "Ongoing partner",
-      description:
-        "We act as your data and technology department on retainer: a set number of hours each month, spent on maintenance, improvements, or new work as your priorities move.",
-    },
-    {
-      title: "Build & maintain",
-      description:
-        "We design and build the system, then keep it running, patched, and improving under an ongoing arrangement.",
-    },
-    {
-      title: "Build & hand-over",
-      description:
-        "We design, build, and hand over a finished system. You own it outright from day one, and you handle maintenance going forward.",
-    },
-    {
-      title: "Advisory",
-      description:
-        "Some problems don't need anything built. We assess what you have, find what's holding your business back, and give you a roadmap you can run yourself or bring back to us.",
-    },
-  ],
-};
-
-export const FAQ_EYEBROW = "FAQ";
-
-export const FAQ_HEADING = "Common questions";
-
-export const FAQ = [
-  {
-    question: "What if I don't know exactly what I need?",
-    answer:
-      "That's normal, and it's where most conversations start. Tell us what's going wrong and we'll help you work out what you need.",
-  },
-  {
-    question: "How fast can you start?",
-    answer: "Once we've scoped the work together, we can usually begin within a couple of weeks.",
-  },
-  {
-    question: "I've never worked with a consultant before. Is that a problem?",
-    answer: "No. We'll explain how it works as we go.",
-  },
-  {
-    question: "What if I'm not sure I can afford this?",
-    answer:
-      "Every engagement is scoped and priced to fit your budget before any work starts. There's no minimum project size.",
-  },
-  {
-    question: "Do I have to sign a long-term contract?",
-    answer:
-      "No. Pick the model above that fits, from a single project to an ongoing retainer.",
-  },
-];

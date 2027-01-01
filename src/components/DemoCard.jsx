@@ -4,8 +4,8 @@ import styles from "./DemoCard.module.css";
 /**
  * One demo tile in the Technology page's Demos section. The whole card is the link target
  * (to the demo's Case Study page), not a button nested inside it. Visual treatment — flat
- * surface fill, hairline border, hover border — is the same one CapabilityCard / SubServiceSection
- * use elsewhere, so this reads as native to the page rather than a new component language.
+ * surface fill, hairline border, hover border — is the same one SubServiceSection
+ * uses elsewhere, so this reads as native to the page rather than a new component language.
  *
  * `thumbnail` is a screenshot of the live demo app (public/images/demos/…). No window
  * chrome here — that framed treatment is the case study hero's, not the card's.

@@ -4,8 +4,8 @@
    with "Local focus." wrapping cleanly below. No headshot slot in the hero here; the
    headshot is paired with the Founder's Note instead, per the content brief. */
 
-/* Shared shell for every major section on this page — Background, Credibility, How We Work,
-   Operating Principles, Engagement Models, and Founder's Note — each its own <section>, no
+/* Shared shell for every major section on this page — Background, How We Work, Working
+   together, and Founder's Note — each its own <section>, no
    divider line between any of them (including into Founder's Note, despite its voice shift:
    that's signaled by the copy and heading alone). Adjacent sections' 70px bottom + 70px top
    padding stack into the same 140px content-to-content gap Data/Technology/Consulting use
@@ -81,12 +81,49 @@
   margin-bottom: 0;
 }
 
+/* Working together: three plain columns under a hairline, no card chrome. Title and text match
+   the principles list on Home. */
+.models {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 48px;
+  margin: 48px 0 0;
+  padding: 0;
+}
+
+.model {
+  padding-top: 20px;
+  border-top: 1px solid var(--surface-border-hi);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.model p {
+  margin: 8px 0 0;
+  text-wrap: pretty;
+}
+
+.modelTitle {
+  font-family: var(--fd);
+  font-weight: 520;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+
+.modelsNote {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  margin: 36px 0 0;
+}
+
 /* Shared size/weight for this page's one remaining smaller subsection heading — Founder's
-   Note (Credibility, Operating Principles, and Engagement Models were all promoted to the
-   same eyebrow+h2 .sectionHeading treatment as Background/How We Work, since every one of
-   them is now its own peer section), matching marketing-copy-not-a-resume styling: bold
-   lead-in only, no card chrome, no stat-block treatment (deliberately distinct from
-   MessageMockup's stat cards). Founder's Note's heading sits flush at the top of its own
+   Note (the other sections use the eyebrow+h2 .sectionHeading treatment), matching marketing-copy-not-a-resume styling: bold
+   lead-in only, no card chrome, no stat-block treatment. Founder's Note's heading sits flush at the top of its own
    section, hence .subheadingFlush below rather than this rule's default top-margin. */
 .subheading {
   font-family: var(--fd);
@@ -189,6 +226,10 @@
 }
 
 @media (max-width: 900px) {
+  .models {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .foundersNoteGrid {
     grid-template-columns: 1fr;
   }

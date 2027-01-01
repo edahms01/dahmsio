@@ -1,6 +1,5 @@
 import InteriorPageTemplate from "./InteriorPageTemplate.jsx";
 import PageMeta from "../components/PageMeta.jsx";
-import AppWindowMockup from "../components/mockups/AppWindowMockup.jsx";
 import RequestFlowMockup from "../components/mockups/RequestFlowMockup.jsx";
 import {
   META,
@@ -21,11 +20,7 @@ export default function Ai() {
       <InteriorPageTemplate
         {...HERO}
         breadcrumbPath={META.path}
-        mockup={
-          <AppWindowMockup filename={MOCKUP.filename}>
-            <RequestFlowMockup {...MOCKUP} />
-          </AppWindowMockup>
-        }
+        mockup={<RequestFlowMockup {...MOCKUP} />}
         subserviceGroups={SUBSERVICE_GROUPS}
         pipelineEyebrow={PIPELINE_EYEBROW}
         pipelineHeading={PIPELINE_HEADING}

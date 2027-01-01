@@ -3,8 +3,8 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 34px 32px 30px;
-  border-radius: var(--radius-card);
+  padding: 24px 20px 22px;
+  border-radius: var(--radius-step);
   background: var(--surface);
   border: 1px solid var(--surface-border-lo);
   transition:
@@ -15,13 +15,13 @@
 @media (hover: hover) {
   .card:hover {
     border-color: rgba(134, 195, 90, 0.45);
-    transform: translateY(-5px);
+    transform: translateY(-3px);
   }
 }
 
 .iconBox {
-  width: 56px;
-  height: 56px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
   border: 1px solid var(--surface-border-hi);
   display: flex;
@@ -33,8 +33,8 @@
 }
 
 .iconGlyph {
-  width: 18px;
-  height: 18px;
+  width: 12px;
+  height: 12px;
   background: var(--accent);
   transition: background 0.3s var(--ease-out);
 }
@@ -53,7 +53,7 @@
 }
 
 .iconGlyph.square {
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 .iconGlyph.circle {
@@ -66,39 +66,39 @@
 
 /* Scaled down so the rotated square's point-to-point width sits close to the other glyphs. */
 .iconGlyph.diamond {
-  border-radius: 4px;
+  border-radius: 2px;
   transform: rotate(45deg) scale(0.82);
 }
 
 .title {
   font-family: var(--fd);
   font-weight: 520;
-  font-size: 28px;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  margin: 34px 0 0;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 20px 0 0;
 }
 
 .description {
-  font-size: 15.5px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--text-secondary);
-  margin: 12px 0 0;
+  margin: 8px 0 0;
 }
 
 .bullets {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  margin-top: 24px;
-  font-size: 14.5px;
-  line-height: 1.6;
+  gap: 7px;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--text);
 }
 
 .bullets li {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   align-items: baseline;
 }
 
@@ -112,9 +112,9 @@
   align-items: center;
   gap: 10px;
   margin-top: auto;
-  padding-top: 30px;
+  padding-top: 22px;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--accent);
 }
 
@@ -126,12 +126,6 @@
 @media (hover: hover) {
   .link:hover span {
     transform: translateX(4px);
-  }
-}
-
-@media (max-width: 480px) {
-  .card {
-    padding: 28px 24px 26px;
   }
 }
 
