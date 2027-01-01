@@ -21,6 +21,18 @@ hydration is invisible to them.
 Content lives in `src/data/*.js`, one module per page, each exporting a `META` object plus
 page section constants. Keep this pattern for any new page.
 
+## Service pages
+
+Four service pages, in nav order: Data, Technology, AI, Consulting. All use
+`InteriorPageTemplate`.
+
+- AI (`/ai/`, copy in `src/data/ai.js`) is the fourth service page and the home for all AI
+  services: AI Workshops, AI Assistants & Tools, AI Automation, and AI Transformation.
+- Technology treats AI as a sub-focus only (AI built into tech projects, with links to `/ai/`).
+  Don't add an AI service back to that page.
+- The AI framework's name, `Steer`, is set once in `src/data/ai.js` (`FRAMEWORK`). Change it
+  there only.
+
 ## Audience
 
 Non-technical business owners and operators. Copy is plain-language, problem-led, never
@@ -29,13 +41,16 @@ jargon. Assume the reader knows their problem, not the technology that fixes it.
 ## Positioning
 
 - Visionary line (Home H1, title, footer tagline): "Where innovation meets intelligence."
-- Positioning line (Home hero subline; echoed in meta descriptions and the About hero):
-  "We bring enterprise-grade data, technology, and AI to businesses of any size, scoped and
-  priced to fit your goals."
+- Home hero subline: "We partner with ambitious leaders to design and build the next evolution of
+  their business, driving growth, resilience, and lasting competitive advantage." Deliberately
+  in a management-consultancy register; the sections below it stay plain and practical.
+- Positioning line (echoed in meta descriptions and the About hero):
+  "DahmsIO helps businesses of any size move forward with data, technology, AI, and
+  consulting, scoped and priced to fit your goals."
 - Three supporting points, each with proof on the site:
-  1. One lead, the right specialists (About "Our network", Home principles).
-  2. Plain English, scope and price agreed up front (Home principles, Contact FAQ).
-  3. What we build, you own (Home principles, Contact engagement models).
+  1. One lead, the right specialists (About "Our network").
+  2. Plain English, scope and price agreed up front (Home principles).
+  3. What we build, you own (Home principles).
 - "Innovation" and "intelligence" echoes: tie each to something concrete. Intelligence =
   numbers you can make decisions from (Data side). Innovation = new software and AI put to
   work (Technology side). Current placements: Data intro and Data CTA, Technology hero
@@ -72,11 +87,24 @@ shipping. Hard rules:
   resourcing, operationalize.
 - No claims that assume a track record ("most projects", "our clients") and no promises
   of anything free.
-- Closing CTA headings are questions ("Ready to...?"). Step-card section headings use the
-  "From X to Y." shape.
+- Closing sections speak at management-consultancy level: strategy, vision, leadership, and how
+  the business evolves, never small fixes. Only Data uses a "Ready to...?" heading. Step-card section headings use the "From X to Y." shape.
+- The main button, sitewide, is "Speak to a partner" (`NAV_CTA_LABEL`).
 - No employer names anywhere. No business-size language about a specific client.
 - Geography: none in visible copy. The Westbrook and London addresses live only in the
   `ProfessionalService` JSON-LD (`src/data/organization.js`).
+
+## Layout
+
+- Everything starts at the same left edge. No centered section headings or text (the 404 page is
+  the one exception). Variety comes from what sits to the right:
+  1. Heading left, text right (Steer, the closing section).
+  2. Text left, list, or graphic right (services, How we work, Our network).
+  3. Heading left, full-width cards or columns below (step cards, Home services).
+- Two-column sections use `--split-columns` and `--split-gap` (`theme.css`), so right-hand
+  columns line up. What sits on the right lines up with the top of the heading, never the
+  eyebrow: put the eyebrow in its own row above the grid, and use `--beside-heading-*`. Graphics and photos can swap sides (Founder's Note).
+- Every page except Contact (which ends with its form) and the 404 ends with `ClosingSection`. Don't turn it back into a large centered banner.
 
 ## Scope guardrails
 
@@ -98,7 +126,7 @@ No industry-specific pages yet. The site is deliberately horizontal right now. D
 - **Hero layout:** Two-column grid (text left, framed app screenshot right) matching InteriorPageTemplate
   - On desktop: full-width `var(--max-wide)` with grid layout
   - On mobile (<1100px): stacks vertically
-- **Narrative body:** Uses an 82ch prose measure (widened 20% from the original 68ch) for readability (distinct from hero's wide layout)
+- **Narrative body:** heading on the left, content on the right (`--split-columns`)
 - **Hero graphic:** `DemoScreenshotFrame.jsx` — a screenshot of the live demo app in the site's
   window frame (chrome bar + dots + neutral drop shadow), sized/aligned like the interior pages' hero visuals
   - Data via `hero.screenshot` (path under `public/images/demos/`) and `hero.screenshotAlt`

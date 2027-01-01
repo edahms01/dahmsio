@@ -103,95 +103,107 @@ export default function SubServiceSection({ groups, ctaLabel }) {
     <>
       {groups.map((group, groupIndex) => (
         <div className={styles.group} key={group.heading}>
-          <Reveal className={styles.groupHeadCentered}>
+          <Reveal>
             {group.eyebrow && <div className="eyebrow">{group.eyebrow}</div>}
-            <h2 className={`sectionHeading ${styles.heading}`}>{group.heading}</h2>
+            <h2 className={`sectionHeading ${styles.heading} ${group.headingOneLine ? "oneLine" : ""}`.trim()}>
+              {group.heading}
+            </h2>
           </Reveal>
-          <Reveal className={styles.introCentered}>
-            {group.paragraphs.map((paragraph) => (
-              <p className={styles.intro} key={paragraph}>
-                {paragraph}
-              </p>
-            ))}
-          </Reveal>
+          <div className={styles.split}>
+            <Reveal className={styles.introCol}>
+              {group.paragraphs.map((paragraph) => (
+                <p className={styles.intro} key={paragraph}>
+                  {paragraph}
+                </p>
+              ))}
+              {group.link && (
+                <p className={styles.intro}>
+                  {group.link.before}
+                  <Link to={group.link.to} className={styles.asideLink}>
+                    {group.link.linkText}
+                  </Link>
+                  {group.link.after}
+                </p>
+              )}
+            </Reveal>
 
-          <div className={styles.accordion}>
-            {group.items.map((item, i) => {
-              const isOpen = openByGroup[groupIndex] === item.id;
-              const headerId = `subservice-header-${item.id}`;
-              const panelId = `subservice-panel-${item.id}`;
+            <div className={styles.accordion}>
+              {group.items.map((item, i) => {
+                const isOpen = openByGroup[groupIndex] === item.id;
+                const headerId = `subservice-header-${item.id}`;
+                const panelId = `subservice-panel-${item.id}`;
 
-              return (
-                <Reveal as="div" key={item.id} delay={i * 80} className={styles.rowWrap}>
-                  <div id={item.id} className={styles.row}>
-                    <button
-                      type="button"
-                      id={headerId}
-                      className={styles.header}
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => toggle(groupIndex, item.id)}
-                    >
-                      <span className={styles.headerMain}>
-                        {group.numbered && (
-                          <span className={styles.number}>
-                            {item.number}
-                          </span>
-                        )}
-                        <span className={styles.title}>{item.title}</span>
-                        <span className={styles.outcome}>{item.outcome}</span>
-                      </span>
-                      <span className={styles.toggleLabel}>
-                        {isOpen ? SUBSERVICE_LABELS.close : SUBSERVICE_LABELS.open}
+                return (
+                  <Reveal as="div" key={item.id} delay={i * 80} className={styles.rowWrap}>
+                    <div id={item.id} className={`${styles.row} ${group.numbered ? styles.numbered : ""}`.trim()}>
+                      <button
+                        type="button"
+                        id={headerId}
+                        className={styles.header}
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => toggle(groupIndex, item.id)}
+                      >
+                        {group.numbered && <span className={styles.number}>{item.number}</span>}
+                      <span className={styles.title}>{item.title}</span>
+                      <span className={styles.outcome}>{item.outcome}</span>
+                      <span className={styles.toggle}>
+                        <span className={styles.toggleLabel}>
+                          {isOpen ? SUBSERVICE_LABELS.close : SUBSERVICE_LABELS.open}
+                        </span>
+                        <svg className={styles.chevron} viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="M3.5 6 8 10.5 12.5 6" />
+                        </svg>
                       </span>
                     </button>
 
-                    <SubServicePanel
-                      id={panelId}
-                      headerId={headerId}
-                      isOpen={isOpen}
-                      reducedMotion={reducedMotion}
-                    >
-                      <p className={styles.body}>{item.body}</p>
+                      <SubServicePanel
+                        id={panelId}
+                        headerId={headerId}
+                        isOpen={isOpen}
+                        reducedMotion={reducedMotion}
+                      >
+                        <p className={styles.body}>{item.body}</p>
 
-                      {item.crossLink && (
-                        <p className={styles.aside}>
-                          {item.crossLink.before}
-                          <Link to={item.crossLink.to} className={styles.asideLink}>
-                            {item.crossLink.linkText}
-                          </Link>
-                          {item.crossLink.after}
-                        </p>
-                      )}
+                        {item.crossLink && (
+                          <p className={styles.aside}>
+                            {item.crossLink.before}
+                            <Link to={item.crossLink.to} className={styles.asideLink}>
+                              {item.crossLink.linkText}
+                            </Link>
+                            {item.crossLink.after}
+                          </p>
+                        )}
 
-                      <div className={styles.listBlock}>
-                        <h3 className={styles.listLabel}>{SUBSERVICE_LABELS.symptoms}</h3>
-                        <ul className={styles.list}>
-                          {item.symptoms.map((symptom) => (
-                            <li key={symptom}>{symptom}</li>
-                          ))}
-                        </ul>
-                      </div>
+                        <div className={styles.listBlock}>
+                          <h3 className={styles.listLabel}>{SUBSERVICE_LABELS.symptoms}</h3>
+                          <ul className={styles.list}>
+                            {item.symptoms.map((symptom) => (
+                              <li key={symptom}>{symptom}</li>
+                            ))}
+                          </ul>
+                        </div>
 
-                      <div className={styles.listBlock}>
-                        <h3 className={styles.listLabel}>{SUBSERVICE_LABELS.deliverables}</h3>
-                        <ul className={styles.list}>
-                          {item.deliverables.map((deliverable) => (
-                            <li key={deliverable}>{deliverable}</li>
-                          ))}
-                        </ul>
-                      </div>
+                        <div className={styles.listBlock}>
+                          <h3 className={styles.listLabel}>{SUBSERVICE_LABELS.deliverables}</h3>
+                          <ul className={styles.list}>
+                            {item.deliverables.map((deliverable) => (
+                              <li key={deliverable}>{deliverable}</li>
+                            ))}
+                          </ul>
+                        </div>
 
-                      <div className={styles.cta}>
-                        <PrimaryButton to={ROUTE_PATHS.contact} arrow>
-                          {ctaLabel}
-                        </PrimaryButton>
-                      </div>
-                    </SubServicePanel>
-                  </div>
-                </Reveal>
-              );
-            })}
+                        <div className={styles.cta}>
+                          <PrimaryButton to={ROUTE_PATHS.contact} arrow>
+                            {ctaLabel}
+                          </PrimaryButton>
+                        </div>
+                      </SubServicePanel>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
           </div>
         </div>
       ))}

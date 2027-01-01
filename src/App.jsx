@@ -1,6 +1,7 @@
 import Home from "./pages/Home.jsx";
 import Data from "./pages/Data.jsx";
 import Technology from "./pages/Technology.jsx";
+import Ai from "./pages/Ai.jsx";
 import Consulting from "./pages/Consulting.jsx";
 import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
@@ -22,6 +23,7 @@ export const routes = [
   { path: ROUTE_PATHS.home, element: <Home /> },
   { path: ROUTE_PATHS.data, element: <Data /> },
   { path: ROUTE_PATHS.technology, element: <Technology /> },
+  { path: ROUTE_PATHS.ai, element: <Ai /> },
   { path: ROUTE_PATHS.consulting, element: <Consulting /> },
   { path: ROUTE_PATHS.about, element: <About /> },
   { path: ROUTE_PATHS.contact, element: <Contact /> },

@@ -1,0 +1,375 @@
+/* The process rail, what sits at each stage, and how a stage opens and closes. */
+
+.flow {
+  width: 100%;
+  max-width: 418px;
+  margin: 0 0 0 auto;
+}
+
+/* Tall enough for the biggest stage, so nothing below moves during the play through. */
+.list {
+  min-height: 405px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  padding: 0 0 6px 42px;
+}
+
+.node {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border: 5px solid var(--text-muted3);
+  border-radius: 7px;
+  transition:
+    border-color 0.3s var(--ease-out),
+    background-color 0.3s var(--ease-out);
+}
+
+.done .node {
+  border-color: var(--accent);
+}
+
+.ai .node {
+  background: var(--text-muted3);
+}
+
+.ai.done .node {
+  background: var(--accent);
+}
+
+.track {
+  position: absolute;
+  top: 34px;
+  bottom: -2px;
+  left: 10.5px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--surface-border-hi);
+}
+
+.progress {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.45s ease-in-out;
+}
+
+.full {
+  transform: none;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--fb);
+  font-weight: 600;
+  font-size: 15px;
+  text-align: left;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out);
+}
+
+.title:hover,
+.open .title {
+  color: var(--text);
+}
+
+.title:focus-visible,
+.all:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Keeps its space while the graphic plays, and appears once it rests. */
+.all {
+  margin: 2px 0 0 42px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font-family: var(--fb);
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out);
+}
+
+.all:hover {
+  color: var(--text);
+}
+
+.playing .all {
+  visibility: hidden;
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  margin: -4px 4px 0 12px;
+  border: solid var(--text-muted2);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.open .chevron {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s var(--ease-out),
+    opacity 0.3s var(--ease-out),
+    visibility 0s 0.45s;
+}
+
+.open .panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.body {
+  padding: 2px 0 12px;
+}
+
+/* Messages and the quote share one width. */
+.bubble {
+  align-self: flex-start;
+  padding: 12px 14px;
+  border: 1px solid rgba(238, 234, 223, 0.08);
+  border-radius: 14px;
+  border-bottom-left-radius: 4px;
+  background: rgba(238, 234, 223, 0.05);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary2);
+}
+
+.stage .bubble {
+  width: 100%;
+  max-width: none;
+  padding: 10px 16px;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--text-secondary2);
+}
+
+.check {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 10.5px;
+  line-height: 1;
+}
+
+.draft {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border-hi);
+}
+
+.draftBody {
+  padding: 13px 16px 11px;
+}
+
+.reply {
+  margin: 0 0 9px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
+  font-size: 13px;
+  color: var(--text-secondary2);
+}
+
+.amount {
+  font-family: var(--fm);
+  font-size: 12.5px;
+}
+
+.total {
+  margin-top: 4px;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--surface-border-lo);
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Both states share one cell, so swapping them never changes the height. */
+.approval {
+  display: grid;
+  align-items: center;
+  padding: 9px 10px 9px 16px;
+  border-top: 1px solid var(--surface-border-hi);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.waiting,
+.approved {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+}
+
+.waiting {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  opacity: 0;
+}
+
+.approved {
+  gap: 10px;
+  font-weight: 600;
+}
+
+.action {
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes wait {
+  0%,
+  92% {
+    opacity: 1;
+  }
+}
+
+@keyframes press {
+  50% {
+    transform: scale(0.94);
+  }
+}
+
+/* Stacked layout: the graphic sits under the hero text and lines up with it. */
+@media (max-width: 900px) {
+  .flow {
+    margin: 0;
+  }
+}
+
+/* The quote's message and some steps wrap on narrow phones. */
+@media (max-width: 400px) {
+  .list {
+    min-height: 450px;
+  }
+}
+
+/* Only while it plays through. Each starts when its stage opens; the component sets how long a
+   stage stays open. The approval waits about 2.5s so it can be read before it's pressed. */
+.playing .open .enter {
+  animation: fadeUp 0.5s var(--ease-out) 0.15s backwards;
+}
+
+.playing .open .step {
+  animation: fadeUp 0.45s var(--ease-out) calc(0.25s + var(--step) * 0.6s) backwards;
+}
+
+.playing .open .waiting {
+  animation: wait 2.8s linear backwards;
+}
+
+.playing .open .action {
+  animation: press 0.3s ease-in-out 2.2s;
+}
+
+.playing .open .approved {
+  animation: appear 0.3s var(--ease-out) 2.8s backwards;
+}
+
+/* Holds the pre-rendered resting state back so it doesn't flash before the play through replaces
+   it. If scripts never run, it appears after the delay. */
+@media (prefers-reduced-motion: no-preference) {
+  .list,
+  .all {
+    animation: appear 0.4s var(--ease-out) backwards;
+  }
+
+  .prerendered {
+    animation-delay: 2s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow * {
+    transition: none;
+  }
+}

@@ -1,14 +1,20 @@
+/* Same column as the page content, so the logo and links line up with the text above. */
 .footer {
   position: relative;
   z-index: 10;
-  padding: 72px var(--side-padding) 56px;
   max-width: var(--max-wide);
   margin: 0 auto;
+  padding: 0 var(--side-padding) 48px;
+}
+
+.inner {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 16px 24px;
+  padding-top: 36px;
+  border-top: 1px solid var(--surface-border-lo);
 }
 
 .tagline {
@@ -17,12 +23,25 @@
   color: var(--text-muted2);
 }
 
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Pulled out by the links' own side padding, so the text lines up with the column edges. */
 .links {
   display: flex;
   flex-wrap: wrap;
   gap: 0 8px;
+  margin: 0 -8px;
   font-size: 14px;
   color: var(--text-secondary);
+}
+
+.small {
+  font-size: 13px;
+  color: var(--text-muted2);
 }
 
 .link {
@@ -33,7 +52,13 @@
 }
 
 @media (hover: hover) {
-  .link:hover {
+  a.link:hover {
     color: var(--text);
+  }
+}
+
+@media (max-width: 860px) {
+  .right {
+    align-items: flex-start;
   }
 }

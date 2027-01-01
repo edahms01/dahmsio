@@ -71,8 +71,16 @@ canvas {
 .sectionHeading {
   font-family: var(--fd);
   font-weight: 480;
-  font-size: clamp(36px, 4.6vw, 62px);
+  font-size: clamp(36px, 4.6vw, 58px);
   line-height: 1.02;
   letter-spacing: -0.04em;
   margin: 0;
+}
+
+/* Opt-in: keeps a section heading on one line from tablet width up (phones still wrap). */
+@media (min-width: 768px) {
+  .sectionHeading.oneLine {
+    max-width: none;
+    white-space: nowrap;
+  }
 }

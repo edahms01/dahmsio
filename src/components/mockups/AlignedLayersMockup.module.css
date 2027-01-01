@@ -1,0 +1,166 @@
+/* --w sets the size of the stack; the label rows follow from it so each stays level with its layer. */
+.figure {
+  --w: 264px;
+  --unit: calc(var(--w) / 240);
+  display: flex;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 0 0 auto;
+}
+
+.stack {
+  flex-shrink: 0;
+  width: var(--w);
+  height: calc(var(--unit) * 364);
+  overflow: visible;
+}
+
+.edge,
+.face {
+  fill: var(--surface);
+  stroke: color-mix(in srgb, var(--accent) 85%, var(--bg));
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.edge {
+  fill: color-mix(in srgb, var(--accent) 22%, var(--bg));
+  stroke: none;
+}
+
+.faceTop {
+  fill: var(--accent);
+}
+
+.edgeTop {
+  fill: color-mix(in srgb, var(--accent) 62%, var(--bg));
+}
+
+.thread,
+.landing {
+  fill: var(--accent);
+}
+
+.thread {
+  transform-box: fill-box;
+  transform-origin: top;
+}
+
+.labels {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: calc(var(--unit) * 78);
+  min-width: 0;
+  margin: 0;
+  padding: calc(var(--unit) * 19) 0 0;
+  list-style: none;
+}
+
+.label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 42px;
+}
+
+.label::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 28px;
+  border-top: 1.5px dashed var(--text-muted3);
+  content: "";
+}
+
+.title {
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.text {
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .figure {
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .figure {
+    --w: 172px;
+  }
+
+  .label {
+    padding-left: 22px;
+  }
+
+  .label::before {
+    width: 14px;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+
+  .text {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .figure {
+    --w: 150px;
+  }
+
+  .label {
+    padding-left: 6px;
+  }
+
+  .label::before {
+    content: none;
+  }
+}
+
+@keyframes align {
+  from {
+    transform: translate(var(--x), var(--y));
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes drop {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Once: the layers sit out of line, slide together, get named, then the line drops through them. */
+@media (prefers-reduced-motion: no-preference) {
+  .layer {
+    animation: align 1.8s cubic-bezier(0.6, 0, 0.15, 1) 0.7s backwards;
+  }
+
+  .label {
+    animation: appear 0.6s var(--ease-out) calc(2.1s + var(--i) * 0.5s) backwards;
+  }
+
+  .thread {
+    animation: drop 0.4s ease-in calc(1.8s + var(--i) * 0.5s) backwards;
+  }
+
+  .landing {
+    animation: appear 0.3s var(--ease-out) calc(2.1s + var(--i) * 0.5s) backwards;
+  }
+}

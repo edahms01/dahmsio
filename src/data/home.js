@@ -5,7 +5,7 @@ export const META = {
   path: ROUTE_PATHS.home,
   title: "DahmsIO | Where innovation meets intelligence",
   description:
-    "DahmsIO brings enterprise-grade data, technology, and AI to businesses of any size, scoped and priced to fit your goals.",
+    "DahmsIO helps businesses of any size move forward with data, technology, AI, and consulting, scoped and priced to fit your goals.",
 };
 
 // heroAccent has no trailing period — Home.jsx appends it, same convention as
@@ -18,14 +18,14 @@ export const HERO = {
   heroPrefix: "meets",
   heroAccent: "intelligence",
   heroSubcopy:
-    "We bring enterprise-grade data, technology, and AI to businesses of any size, scoped and priced to fit your goals.",
+    "We partner with ambitious leaders to design and build the next evolution of their business, driving growth, resilience, and lasting competitive advantage.",
   primaryCtaLabel: NAV_CTA_LABEL,
   secondaryCtaLabel: "Explore services",
 };
 
 
 export const SERVICES_EYEBROW = "What we do";
-export const SERVICES_HEADING = "Three ways we move your business forward.";
+export const SERVICES_HEADING = "Four ways we move your business forward.";
 
 export const METHODOLOGY_EYEBROW = "How we work";
 export const METHODOLOGY_HEADING = "Check-ins before every phase, so nothing surprises you.";
@@ -34,7 +34,7 @@ export const METHODOLOGY_TEXT =
 
 export const SERVICES = [
   {
-    title: "Data Intelligence",
+    title: "Data",
     description:
       "We pull your scattered data into one place and turn it into reports and forecasts you can trust.",
     bullets: [
@@ -44,28 +44,36 @@ export const SERVICES = [
       "Data Science & Machine Learning",
     ],
     href: ROUTE_PATHS.data,
-    linkLabel: "View the Data page",
+    linkLabel: "See Data",
     icon: "square",
   },
   {
-    title: "Tech Implementation",
-    description: "We build software, connect the systems you already run, and automate the manual work in between.",
+    title: "Technology",
+    description: "We build software, connect your systems, and automate manual work.",
     bullets: [
       "Custom Software Development",
       "Systems Integration",
       "Workflow Automation",
-      "AI Implementation",
     ],
     href: ROUTE_PATHS.technology,
-    linkLabel: "View the Technology page",
+    linkLabel: "See Technology",
     icon: "circle",
   },
   {
-    title: "Data & Tech Consulting",
-    description: "Advice on what to do next and experienced people to join your team.",
-    // 5 bullets here vs. 4 on the Data/Technology cards above — Consulting has 5
-    // sub-services (3 Advisory + 2 Talent) and Eric's call was to list all of them rather
-    // than force a 4-item match with the other two cards.
+    title: "AI",
+    description:
+      "We train your team, build AI into your tools and workflows, and lead full transformations.",
+    bullets: ["Workshops", "Assistants & Tools", "Automation", "Transformation"],
+    href: ROUTE_PATHS.ai,
+    linkLabel: "See AI",
+    icon: "diamond",
+  },
+  {
+    title: "Consulting",
+    description: "We help you decide what to do next, and bring in experienced people to get it done.",
+    // 5 bullets here vs. 3 or 4 on the cards above — Consulting has 5 sub-services
+    // (3 Advisory + 2 Talent) and Eric's call was to list all of them rather than force a
+    // match with the other cards.
     bullets: [
       "Assessment & Audit",
       "Strategy & Roadmap",
@@ -74,7 +82,7 @@ export const SERVICES = [
       "Interim Leadership",
     ],
     href: ROUTE_PATHS.consulting,
-    linkLabel: "View the Consulting page",
+    linkLabel: "See Consulting",
     icon: "triangle",
   },
 ];
@@ -106,33 +114,33 @@ export const METHODOLOGY_STEPS = [
   },
 ];
 
-// "What you can count on" — moved here from About's Operating Principles (merged with
-// Credibility's ownership/handover points). Rendered with the same list treatment as before.
+// What working with us is like on the commercial side: no lock-in, price first, ownership, and
+// plain advice. Every line here is a promise, so only add one we keep on every project.
 export const PRINCIPLES = {
   eyebrow: "Our principles",
-  heading: "What you can count on.",
+  heading: "We earn the next project.",
   items: [
     {
-      lead: "One lead, the right specialists.",
-      body: "Every project has one person accountable to you, with specialists from our network brought in as the work needs them.",
+      lead: "Start with one project.",
+      body: "You don't need a long-term contract to work with us, and there's no minimum project size. Ongoing support is there if you want it.",
     },
     {
-      lead: "Plain English, always.",
-      body: "Every recommendation comes with what it does, what it costs, and what happens if you do nothing. If we can't explain it in terms of your business, we don't understand it well enough yet.",
+      lead: "Know the price first.",
+      body: "You get a written scope, a price, and an estimated timeline before work starts. If something changes, we talk to you before it affects the bill.",
     },
     {
-      lead: "Scope and price agreed up front.",
-      body: "You get a written scope, a price, and an estimated timeline before any work starts. If something changes mid-project, you hear about it before it affects the bill.",
+      lead: "Own what we build.",
+      body: "The code, data, and accounts are in your name from day one. We document the work so another developer can pick it up.",
     },
     {
-      lead: "What we build, you own.",
-      body: "Code, data, documentation, and accounts are in your name from day one, and everything is documented well enough for another developer to pick up. Nothing we build depends on us to keep running.",
+      lead: "Get advice in plain English.",
+      body: "We'll tell you what something does, what it costs, and whether you need it. If a smaller fix will do, we'll say so.",
     },
   ],
 };
 
 export const CTA = {
-  heading: "Where do you want to be next year?",
-  text: "Tell us what's slowing your business down and one of our specialists will come back with how we'd approach it. There's no obligation to go further.",
-  buttonLabel: "Send a message",
+  heading: "Define the next evolution of your business.",
+  text: "If you know the business needs to evolve but not yet how, we can help. We'll assess where you stand today, recommend where to take the company, and build the strategy and the team to deliver it.",
+  buttonLabel: "Speak to a partner",
 };

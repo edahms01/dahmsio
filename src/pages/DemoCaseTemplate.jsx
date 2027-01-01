@@ -1,18 +1,16 @@
 import Layout from "../components/Layout.jsx";
 import PageMeta from "../components/PageMeta.jsx";
 import JsonLd from "../components/JsonLd.jsx";
-import FlowField from "../components/FlowField.jsx";
 import HeroSection, { HeroEyebrow, HeroHeading, HeroActions } from "../components/HeroSection.jsx";
 import heroStyles from "../components/HeroSection.module.css";
 import PrimaryButton from "../components/PrimaryButton.jsx";
 import Reveal from "../components/Reveal.jsx";
+import ClosingSection from "../components/ClosingSection.jsx";
 import DemoScreenshotFrame from "../components/mockups/DemoScreenshotFrame.jsx";
 import { buildBreadcrumbSchema } from "../utils/schema.js";
-// Hero is the shared <HeroSection>. The CTA still borrows InteriorPageTemplate's CTA classes
-// so it matches Data/Technology/Consulting exactly. DemoCaseTemplate.module.css holds only
-// what's specific to a case-study narrative (the hero's tagline/body, prose sections, the
-// how-it-works steps, the features list).
-import interiorStyles from "./InteriorPageTemplate.module.css";
+// Hero and closing section are shared components. DemoCaseTemplate.module.css holds only what's
+// specific to a case-study narrative (the hero's tagline/body, prose sections, the how-it-works
+// steps, the features list).
 import styles from "./DemoCaseTemplate.module.css";
 
 /**
@@ -68,7 +66,7 @@ export default function DemoCaseTemplate({
         <Prose {...whatItDoes} />
 
         <section className={styles.section}>
-          <Reveal>
+          <Reveal className={styles.block}>
             <h2 className="sectionHeading">{howItWorks.heading}</h2>
             <ol className={styles.steps}>
               {howItWorks.steps.map((step) => (
@@ -81,7 +79,7 @@ export default function DemoCaseTemplate({
         </section>
 
         <section className={styles.section}>
-          <Reveal>
+          <Reveal className={styles.block}>
             <h2 className="sectionHeading">{features.heading}</h2>
             <ul className={styles.features}>
               {features.items.map((item) => (
@@ -96,16 +94,7 @@ export default function DemoCaseTemplate({
         <Prose {...who} />
       </article>
 
-      <section className={interiorStyles.cta}>
-        <FlowField variant="cta" className={interiorStyles.ctaCanvas} />
-        <Reveal duration={900} className={interiorStyles.ctaInner}>
-          <h2 className={`sectionHeading ${interiorStyles.ctaHeading}`}>{cta.heading}</h2>
-          <p className={interiorStyles.ctaText}>{cta.text}</p>
-          <PrimaryButton to={cta.buttonTo} size="lg" arrow>
-            {cta.buttonLabel}
-          </PrimaryButton>
-        </Reveal>
-      </section>
+      <ClosingSection {...cta} />
     </Layout>
   );
 }
@@ -113,7 +102,7 @@ export default function DemoCaseTemplate({
 function Prose({ heading, body }) {
   return (
     <section className={styles.section}>
-      <Reveal>
+      <Reveal className={styles.block}>
         <h2 className="sectionHeading">{heading}</h2>
         <p className={styles.prose}>{body}</p>
       </Reveal>

@@ -1,6 +1,5 @@
 import Layout from "../components/Layout.jsx";
 import JsonLd from "../components/JsonLd.jsx";
-import FlowField from "../components/FlowField.jsx";
 import HeroSection, { HeroEyebrow, HeroHeading, HeroLede, HeroActions } from "../components/HeroSection.jsx";
 import PrimaryButton from "../components/PrimaryButton.jsx";
 import SecondaryButton from "../components/SecondaryButton.jsx";
@@ -8,6 +7,7 @@ import Reveal from "../components/Reveal.jsx";
 import SubServiceSection from "../components/SubServiceSection.jsx";
 import PipelineStep from "../components/PipelineStep.jsx";
 import DemoSection from "../components/DemoSection.jsx";
+import ClosingSection from "../components/ClosingSection.jsx";
 import { SEE_CAPABILITIES_LABEL } from "../data/site.js";
 import { buildBreadcrumbSchema } from "../utils/schema.js";
 import styles from "./InteriorPageTemplate.module.css";
@@ -23,6 +23,8 @@ export default function InteriorPageTemplate({
   subserviceGroups,
   pipelineEyebrow,
   pipelineHeading,
+  // Optional — one paragraph to the right of the pipeline heading. Only AI passes this.
+  pipelineIntro,
   pipeline,
   // Consulting-only: renders the pipeline's own section between subserviceGroups[pipelineAfterGroup]
   // and the next group instead of after the whole section, since the pipeline describes the
@@ -42,9 +44,21 @@ export default function InteriorPageTemplate({
       <div className="eyebrow" style={{ marginBottom: 14 }}>
         {pipelineEyebrow}
       </div>
-      <h2 className="sectionHeading">
-        {pipelineHeading}
-      </h2>
+      <div className={pipelineIntro ? styles.pipelineHeadSplit : undefined}>
+        {/* Hyphenated words ("AI-first") stay on one line. */}
+        <h2 className="sectionHeading">
+          {pipelineHeading.split(/(\S+-\S+)/).map((part, i) =>
+            i % 2 ? (
+              <span key={i} style={{ whiteSpace: "nowrap" }}>
+                {part}
+              </span>
+            ) : (
+              part
+            ),
+          )}
+        </h2>
+        {pipelineIntro && <p className={styles.pipelineIntro}>{pipelineIntro}</p>}
+      </div>
     </Reveal>
   );
 
@@ -113,16 +127,7 @@ export default function InteriorPageTemplate({
 
       {demos?.length ? <DemoSection demos={demos} /> : null}
 
-      <section className={styles.cta}>
-        <FlowField variant="cta" className={styles.ctaCanvas} />
-        <Reveal duration={900} className={styles.ctaInner}>
-          <h2 className={`sectionHeading ${styles.ctaHeading}`}>{ctaHeading}</h2>
-          <p className={styles.ctaText}>{ctaText}</p>
-          <PrimaryButton to="/contact/" size="lg" arrow>
-            {ctaButtonLabel}
-          </PrimaryButton>
-        </Reveal>
-      </section>
+      <ClosingSection heading={ctaHeading} text={ctaText} buttonLabel={ctaButtonLabel} />
     </Layout>
   );
 }

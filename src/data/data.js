@@ -8,7 +8,7 @@ export const META = {
 };
 
 export const HERO = {
-  eyebrow: "Data Intelligence",
+  eyebrow: "Data",
   heroPrefix: "Turn scattered data into",
   heroAccent: "decisions you can trust",
   heroSubcopy:
@@ -16,31 +16,30 @@ export const HERO = {
   primaryCtaLabel: "Scope a data project",
 };
 
-// Hero mockup — DashboardMockup: bars 1-6 are actuals; bars 7-8 are dashed "forecast"
-// columns. Ported from the Claude Design hero graphic (project a37bbdf4, Data.dc.html),
-// which also overlays an actual-vs-forecast trend line (fixed in the component itself, not
-// data-driven) — echoes the hero copy's "predictive model forecasts" line.
+// Hero mockup: DashboardMockup. Six months of revenue, then a two-month forecast. Figures are
+// illustrative; bar heights are to scale (July's forecast and August's follow from June's $1.28M).
 export const MOCKUP = {
-  filename: "revenue_dashboard.io",
-  label: "MONTHLY REVENUE",
+  label: "Monthly revenue",
   value: "$1.28M",
-  delta: "18.4%",
+  delta: "Up 18.4% from last year",
   bars: [
-    { height: 46, from: "rgba(134,195,90,.4)" },
-    { height: 62, from: "rgba(134,195,90,.5)" },
-    { height: 54, from: "rgba(134,195,90,.6)" },
-    { height: 78, from: "rgba(134,195,90,.45)" },
-    { height: 70, from: "rgba(134,195,90,.7)" },
-    { height: 82, from: "var(--accent)", glow: true },
-    { height: 90, forecast: true, bg: "rgba(134,195,90,.08)", border: "rgba(134,195,90,.55)" },
-    { height: 98, forecast: true, bg: "rgba(134,195,90,.06)", border: "rgba(134,195,90,.4)" },
+    { month: "Jan", height: 46 },
+    { month: "Feb", height: 62 },
+    { month: "Mar", height: 54 },
+    { month: "Apr", height: 78 },
+    { month: "May", height: 70 },
+    { month: "Jun", height: 82, current: true },
+    { month: "Jul", height: 90, forecast: true },
+    { month: "Aug", height: 98, forecast: true },
   ],
+  forecastValue: "$1.53M",
   stats: [
-    { label: "CONVERSION", value: "4.7%" },
-    { label: "CHURN", value: "1.9%" },
-    { label: "LTV", value: "$3.4k" },
+    { value: "4.7%", label: "Visitors who buy" },
+    { value: "1.9%", label: "Customers who leave" },
+    { value: "$3.4k", label: "Value per customer" },
   ],
-  legend: { actual: "Actual", forecast: "Model Forecast" },
+  legend: { actual: "Actual", forecast: "Forecast", range: "Likely range" },
+  alt: "A monthly revenue chart. Revenue reached $1.28M in June, up 18.4% from last year, and is forecast to reach $1.53M in August.",
 };
 
 // Sub-service accordion — replaces the old CAPABILITIES block (subservice-expansion-plan-v6,
@@ -50,6 +49,7 @@ export const SUBSERVICE_GROUPS = [
   {
     eyebrow: "What we do",
     heading: "We build that trust, one stage at a time.",
+    headingOneLine: true,
     paragraphs: [
       "You shouldn't need a translator to understand your own business. We give the data spread across your systems one reliable home. Every report, forecast, and model is built on that foundation, and that's what turns your data into intelligence you can act on.",
     ],
@@ -143,9 +143,9 @@ export const SUBSERVICE_GROUPS = [
         crossLink: {
           before:
             "Letting your team ask the model questions in plain English is part of ",
-          linkText: "AI Implementation",
+          linkText: "AI Assistants & Tools",
           after: ".",
-          to: "/technology/",
+          to: ROUTE_PATHS.ai,
         },
       },
     ],
@@ -185,5 +185,5 @@ export const PIPELINE = [
 export const CTA = {
   heading: "Ready to turn your data into intelligence?",
   text: "Tell us where your data lives today. We'll show you the quickest way to numbers you can rely on.",
-  buttonLabel: "Start a data project",
+  buttonLabel: "Speak to a partner",
 };

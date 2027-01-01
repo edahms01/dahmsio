@@ -26,30 +26,6 @@
   z-index: -1;
 }
 
-/* CTA canvas reaches 160px up into the section above and fades in (top) and out (bottom),
-   so it never ends hard against a neighbouring section. */
-.ctaCanvas {
-  z-index: -1;
-  top: -160px;
-  height: calc(100% + 160px);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    rgba(0, 0, 0, 0.35) 160px,
-    #000 380px,
-    #000 calc(100% - 200px),
-    transparent
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    rgba(0, 0, 0, 0.35) 160px,
-    #000 380px,
-    #000 calc(100% - 200px),
-    transparent
-  );
-}
-
 .heroUp {
   animation: heroUp 0.7s var(--ease-out) both;
 }
@@ -120,43 +96,40 @@
   padding: 140px var(--side-padding);
 }
 
-/* Centers the eyebrow + heading, matching the same treatment on About/Data/Technology/
-   Consulting's first section. */
-.sectionHeadCentered {
-  text-align: center;
-}
-
-.servicesHeading {
-  max-width: 18ch;
-}
-
-/* Compound selector needed here, not a plain margin rule on .servicesHeading: global.css's
-   .sectionHeading sets margin:0 at the same specificity, and source order isn't reliable
-   across separate stylesheets. */
-.sectionHeadCentered .servicesHeading {
-  margin-left: auto;
-  margin-right: auto;
+/* Eyebrow-to-heading gap, same as .methodologyGrid. The .services/.principles ancestor beats
+   .sectionHeading's margin: 0 whatever the bundle order. */
+.services .headBelowEyebrow,
+.principles .headBelowEyebrow {
+  margin-top: 18px;
 }
 
 .servicesGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 64px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 56px;
 }
 
-/* Consulting's card runs one bullet longer than Data/Technology's, so the Reveal wrapper
+/* Four across only fits at the full content width. Two across on tablets, one on phones. */
+@media (max-width: 1199px) {
+  .servicesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .servicesGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Cards in a row can have different bullet counts, so the Reveal wrapper
    needs an explicit height for FeatureCard's own height:100% to resolve against. */
 .serviceReveal {
   height: 100%;
 }
 
-/* "What you can count on" — same section shell as .services; the list below is the Operating
-   Principles treatment moved over from About (a flat two-column disc list, no card chrome).
-   global.css resets `ul { list-style: none }` site-wide, so the list needs its own explicit
-   list-style. list-style-position:inside because outside markers on grid items don't reserve
-   consistent gutter space — inside keeps each bullet flush with its own column. Grid, not CSS
-   columns, for predictable left/right pairing. */
+/* Same section shell as .services, with a flat two-column list: each lead sits above its text. */
 .principles {
   position: relative;
   z-index: 10;
@@ -166,26 +139,33 @@
 }
 
 .operatingPrinciples {
-  list-style: disc;
-  list-style-position: inside;
   margin: 64px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 40px;
-  row-gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 48px;
 }
 
 .operatingPrinciple {
-  font-size: clamp(16px, 1.6vw, 18px);
+  font-size: 16px;
   color: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.65;
+}
+
+.operatingPrinciple p {
+  max-width: 52ch;
+  margin: 8px 0 0;
+  text-wrap: pretty;
 }
 
 .operatingPrincipleLead {
   font-family: var(--fd);
-  font-weight: 600;
+  font-weight: 520;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--text);
+  margin: 0;
 }
 
 .methodology {
@@ -198,9 +178,10 @@
 
 .methodologyGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 80px;
+  grid-template-columns: var(--split-columns);
+  gap: var(--split-gap);
   align-items: start;
+  margin-top: 18px;
 }
 
 .methodologyLeft {
@@ -210,7 +191,7 @@
 
 .methodologyHeading {
   max-width: 14ch;
-  margin: 18px 0 0;
+  text-wrap: balance;
 }
 
 .methodologyText {
@@ -227,40 +208,6 @@
   gap: 12px;
 }
 
-.cta {
-  position: relative;
-  z-index: 10;
-  padding: 190px max(var(--side-padding), calc((100% - var(--max-cta)) / 2 + var(--side-padding)));
-}
-
-.ctaInner {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-}
-
-/* Compound selector (.ctaInner .ctaHeading): global .sectionHeading sets margin: 0 at the
-   same specificity, so the extra ancestor class keeps this margin winning regardless of
-   bundle order. */
-.ctaInner .ctaHeading {
-  font-size: clamp(32px, 6.4vw, 92px);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-  /* Two lines on every CTA heading: no ch cap (the old 14ch forced 3 lines on the longer
-     headings), balanced wrap so the two lines come out even. */
-  max-width: none;
-  text-wrap: balance;
-  margin: 0 auto 28px;
-}
-
-.ctaText {
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  max-width: 50ch;
-  margin: 0 auto 42px;
-}
-
 @media (max-width: 900px) {
   .hero {
     min-height: 760px;
@@ -273,12 +220,6 @@
     padding-bottom: 100px;
   }
 
-    .cta {
-    padding-top: 130px;
-    padding-bottom: 130px;
-  }
-
-  .servicesGrid,
   .methodologyGrid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -299,5 +240,11 @@
 @media (max-width: 560px) {
   .operatingPrinciples {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 901px) {
+  .methodologyRight {
+    margin-top: var(--beside-heading-box);
   }
 }

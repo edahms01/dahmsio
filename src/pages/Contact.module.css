@@ -4,7 +4,7 @@
 .formSection {
   position: relative;
   z-index: 10;
-  max-width: 760px;
+  max-width: var(--max-wide);
   margin: 0 auto;
   /* Top padding matches About's .sectionFirst and InteriorPageTemplate's .capabilities (100px)
      so the hero-to-first-section gap is the same 170px site-wide (hero's shared 70px bottom
@@ -14,17 +14,18 @@
 }
 
 .formCard {
-  padding: 44px 48px;
+  padding: 48px;
   border-radius: var(--radius-card);
   background: var(--surface);
   border: 1px solid var(--surface-border-lo);
 }
 
 .formIntro {
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.65;
   color: var(--text-secondary);
-  margin: 0 0 32px;
+  margin: 0 0 40px;
+  text-wrap: pretty;
 }
 
 .formIntro a {
@@ -39,14 +40,28 @@
   }
 }
 
-.form {
+/* One row per part of the form: its label on the left, its fields on the right. */
+.group {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px 48px;
+  padding: 36px 0;
+  border-top: 1px solid var(--surface-border-lo);
+}
+
+.group:last-child {
+  padding-bottom: 0;
+}
+
+.groupFields {
   display: flex;
   flex-direction: column;
   gap: 22px;
 }
 
-.form > button {
+.groupFields > button {
   align-self: flex-start;
+  margin-top: 6px;
 }
 
 .row2 {
@@ -122,7 +137,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px 22px;
-  /* Checkboxes have no border/box like the other fields do, so the standard 22px .form gap
+  /* Checkboxes have no border/box like the other fields do, so the standard 22px .groupFields gap
      to the next field (Estimated Budget) reads as too tight after them — this extra margin
      brings that transition in line with how the bordered inputs feel spaced. */
   margin-bottom: 10px;
@@ -159,8 +174,6 @@
   letter-spacing: 0.14em;
   color: var(--accent);
   margin: 4px 0 0;
-  padding-top: 22px;
-  border-top: 1px solid var(--surface-border-lo);
 }
 
 .honeypot {
@@ -197,76 +210,10 @@
   margin: 0;
 }
 
-/* Engagement models — sits directly above the FAQ. Needs its own wider shell: the form column
-   above is capped at 760px, but a 2x2 card grid wants the site's standard content width. The
-   140px bottom padding supplies the section-to-section gap down to the FAQ (which has no top
-   padding of its own). */
-.engagementSection {
-  position: relative;
-  z-index: 10;
-  max-width: var(--max-wide);
-  margin: 0 auto;
-  padding: 0 var(--side-padding) 140px;
-}
-
-.engagementHead {
-  text-align: center;
-}
-
-/* Four engagement models reuse CapabilityCard, laid out as a 2x2 square (moved here from
-   About). Steps to a single column at 560px rather than keeping two narrow columns down to
-   mobile.
-   grid-template-rows: 1fr 1fr (not the implicit auto rows a plain 2-column grid gets by
-   default) so the two rows can't diverge in height from each other — without it, each row
-   sizes to only its own two cards' content, and a longer description in row 2 makes it
-   taller than row 1 even though every card shares the same font size and padding. */
-.engagementGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: 1fr 1fr;
-  gap: 16px;
-  margin-top: 44px;
-}
-
-/* CapabilityCard's 36px padding and its description's 22px bottom margin are both tuned for
-   cards that also carry a numbered .rows list underneath (Data/Technology/Consulting) —
-   the engagement models have no rows, so unmodified the card was mostly empty space below
-   two lines of description. Smaller padding and a zeroed description margin here instead. */
-.engagementCard {
-  padding: 24px;
-}
-
-.engagementCard p {
-  margin-bottom: 0;
-}
-
-@media (max-width: 560px) {
-  .engagementGrid {
-    grid-template-columns: 1fr;
-    /* Single column: each card is the only item in its row, so the desktop 1fr 1fr split has
-       nothing left to equalize. */
-    grid-template-rows: none;
+@media (max-width: 900px) {
+  .group {
+    grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.faqSection {
-  position: relative;
-  z-index: 10;
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0 var(--side-padding) 140px;
-  text-align: center;
-}
-
-/* Compound selector (.faqSection .faqHeading, not just .faqHeading) is required: the global
-   .sectionHeading class (also on this <h2>, for shared typography) sets margin: 0, and a
-   single-class selector ties with it on specificity, so the cascade's source order decided
-   the winner and silently zeroed this margin — same issue as InteriorPageTemplate's
-   .ctaInner .ctaHeading. */
-.faqSection .faqHeading {
-  /* 52px matches the heading -> content gap used elsewhere (e.g. InteriorPageTemplate's
-     .pipelineHead before .pipelineGrid) rather than the tighter 32px this had. */
-  margin: 0 0 52px;
 }
 
 @media (max-width: 640px) {

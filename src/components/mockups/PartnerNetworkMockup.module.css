@@ -1,0 +1,188 @@
+.network {
+  --label: 11.5px;
+  position: relative;
+  width: 100%;
+  max-width: 510px;
+  margin: 0 0 0 auto;
+}
+
+.svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* The radar's circle around the hub, faded out on the client's side. */
+.field {
+  position: absolute;
+  top: 2.632%;
+  left: 0;
+  width: 70.588%;
+  height: 94.737%;
+  mask-image: linear-gradient(to right, transparent 46%, black 58%);
+}
+
+.sweep {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(
+    transparent 0deg 300deg,
+    color-mix(in srgb, var(--accent) 36%, transparent) 359deg,
+    transparent 360deg
+  );
+  mask-image: radial-gradient(closest-side, black 55%, transparent);
+  opacity: 0;
+}
+
+.ring {
+  fill: none;
+  stroke-width: 1;
+}
+
+.ringNear {
+  stop-color: var(--text);
+  stop-opacity: 0.11;
+}
+
+.ringFar {
+  stop-color: var(--text);
+  stop-opacity: 0;
+}
+
+.spoke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.onCall .spoke {
+  stroke-dasharray: 2 4;
+  opacity: 0.28;
+}
+
+.box {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+
+.onCall .box {
+  stroke: var(--text-muted3);
+}
+
+.name {
+  text-anchor: middle;
+  font-family: var(--fb);
+  font-size: var(--label);
+  fill: var(--text-secondary2);
+}
+
+.below {
+  dominant-baseline: hanging;
+}
+
+.onCall .name {
+  fill: var(--text-muted2);
+}
+
+.contact {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  opacity: 0.8;
+}
+
+.hub {
+  fill: var(--accent);
+}
+
+.hubRing {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1;
+  opacity: 0.16;
+}
+
+/* Ends level with the hub's right edge, clear of the lines going out. */
+.hubText {
+  text-anchor: end;
+  font-family: var(--fb);
+  font-size: var(--label);
+  fill: var(--text-muted2);
+}
+
+.hubTitle,
+.youLabel {
+  font-family: var(--fb);
+  font-size: calc(var(--label) * 1.09);
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.you {
+  fill: var(--text);
+}
+
+.youLabel {
+  text-anchor: middle;
+}
+
+/* The drawing scales with its column, so names are set larger where it's small. */
+@media (max-width: 900px) {
+  .network {
+    margin: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .network {
+    --label: 16.5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .network {
+    --label: 19.5px;
+  }
+}
+
+@keyframes scan {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  8%,
+  74% {
+    opacity: 1;
+  }
+  84%,
+  100% {
+    opacity: 0;
+    transform: rotate(180deg);
+  }
+}
+
+/* Brightens as the radar passes, then settles. */
+@keyframes passed {
+  0% {
+    opacity: 1;
+  }
+  40%,
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sweep {
+    animation: scan var(--scan) linear infinite;
+  }
+
+  .needed .spoke {
+    animation: passed var(--scan) ease-out var(--at) infinite;
+  }
+}

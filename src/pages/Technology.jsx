@@ -1,7 +1,6 @@
 import InteriorPageTemplate from "./InteriorPageTemplate.jsx";
 import PageMeta from "../components/PageMeta.jsx";
-import AppWindowMockup from "../components/mockups/AppWindowMockup.jsx";
-import CodeEditorMockup from "../components/mockups/CodeEditorMockup.jsx";
+import LogoFlowMockup from "../components/mockups/LogoFlowMockup.jsx";
 import {
   META,
   HERO,
@@ -22,11 +21,7 @@ export default function Technology() {
       <InteriorPageTemplate
         {...HERO}
         breadcrumbPath={META.path}
-        mockup={
-          <AppWindowMockup filename={MOCKUP.filename}>
-            <CodeEditorMockup terminalCommand={MOCKUP.terminalCommand} terminalResult={MOCKUP.terminalResult} />
-          </AppWindowMockup>
-        }
+        mockup={<LogoFlowMockup {...MOCKUP} />}
         subserviceGroups={SUBSERVICE_GROUPS}
         pipelineEyebrow={PIPELINE_EYEBROW}
         pipelineHeading={PIPELINE_HEADING}
