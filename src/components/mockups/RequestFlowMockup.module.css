@@ -1,0 +1,182 @@
+/* The message bubble comes from MessageMockup.module.css. This file holds what's specific to the
+   request flow, plus its one-time entrance. */
+
+.label {
+  margin-bottom: 10px;
+  font-family: var(--fm);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted2);
+}
+
+.request {
+  width: fit-content;
+}
+
+/* Plain check list, no row boxes, so the draft below is the one raised element. */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0;
+  padding-left: 2px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-secondary2);
+}
+
+/* Empty ring that each check lands in. */
+.checkSlot {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--surface-border-hi);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 10.5px;
+  line-height: 1;
+}
+
+/* The result: what AI drafted, with the approval bar attached to it. */
+.draft {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--surface-fill-hi);
+  border: 1px solid var(--surface-border-hi);
+}
+
+.draftBody {
+  padding: 14px 16px;
+}
+
+.reply {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.lines {
+  margin-top: 12px;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 0;
+  font-size: 13px;
+  color: var(--text-secondary2);
+}
+
+.amount {
+  font-family: var(--fm);
+  font-size: 12.5px;
+}
+
+.total {
+  margin-top: 5px;
+  padding: 9px 0 0;
+  border-top: 1px solid var(--surface-border-lo);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.approval {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px 11px 16px;
+  border-top: 1px solid var(--surface-border-hi);
+  background: var(--surface-fill-lo);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.action {
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Plays once: message, three checks 0.7s apart, the draft, then its approval bar, which holds. */
+@media (prefers-reduced-motion: no-preference) {
+  .request {
+    animation: fadeUp 0.6s var(--ease-out) 0.5s backwards;
+  }
+
+  .check {
+    animation: land 0.35s var(--ease-out) calc(1.1s + var(--step) * 0.7s) backwards;
+  }
+
+  .draft {
+    animation: fadeUp 0.6s var(--ease-out) 2.9s backwards;
+  }
+
+  .status,
+  .action {
+    animation: fadeUp 0.5s var(--ease-out) 3.7s backwards;
+  }
+
+  .dot {
+    animation: pulse 2.4s ease-in-out 4.4s infinite;
+  }
+}

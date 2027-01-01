@@ -5,6 +5,7 @@ import PrimaryButton from "../components/PrimaryButton.jsx";
 import SecondaryButton from "../components/SecondaryButton.jsx";
 import Reveal from "../components/Reveal.jsx";
 import FeatureCard from "../components/FeatureCard.jsx";
+import ClosingSection from "../components/ClosingSection.jsx";
 import MethodologyStep from "../components/MethodologyStep.jsx";
 import {
   META,
@@ -42,9 +43,9 @@ export default function Home() {
       </header>
 
       <section id="services" className={styles.services}>
-        <Reveal className={styles.sectionHeadCentered}>
+        <Reveal>
           <div className="eyebrow">{SERVICES_EYEBROW}</div>
-          <h2 className={`sectionHeading ${styles.servicesHeading}`}>{SERVICES_HEADING}</h2>
+          <h2 className={`sectionHeading oneLine ${styles.headBelowEyebrow}`}>{SERVICES_HEADING}</h2>
         </Reveal>
         <div className={styles.servicesGrid}>
           {SERVICES.map((service, i) => (
@@ -56,9 +57,9 @@ export default function Home() {
       </section>
 
       <section id="methodology" className={styles.methodology}>
+        <div className="eyebrow">{METHODOLOGY_EYEBROW}</div>
         <div className={styles.methodologyGrid}>
           <div className={styles.methodologyLeft}>
-            <div className="eyebrow">{METHODOLOGY_EYEBROW}</div>
             <h2 className={`sectionHeading ${styles.methodologyHeading}`}>{METHODOLOGY_HEADING}</h2>
             <p className={styles.methodologyText}>{METHODOLOGY_TEXT}</p>
           </div>
@@ -73,9 +74,9 @@ export default function Home() {
       </section>
 
       <section className={styles.principles}>
-        <Reveal className={styles.sectionHeadCentered}>
+        <Reveal>
           <div className="eyebrow">{PRINCIPLES.eyebrow}</div>
-          <h2 className={`sectionHeading ${styles.servicesHeading}`}>{PRINCIPLES.heading}</h2>
+          <h2 className={`sectionHeading ${styles.headBelowEyebrow}`}>{PRINCIPLES.heading}</h2>
         </Reveal>
         <Reveal className={styles.operatingPrinciples} as="ul">
           {PRINCIPLES.items.map((item) => (
@@ -86,16 +87,7 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className={styles.cta}>
-        <FlowField variant="cta" className={styles.ctaCanvas} />
-        <Reveal duration={900} className={styles.ctaInner}>
-          <h2 className={`sectionHeading ${styles.ctaHeading}`}>{CTA.heading}</h2>
-          <p className={styles.ctaText}>{CTA.text}</p>
-          <PrimaryButton to="/contact/" size="lg" arrow>
-            {CTA.buttonLabel}
-          </PrimaryButton>
-        </Reveal>
-      </section>
+      <ClosingSection {...CTA} />
     </Layout>
   );
 }

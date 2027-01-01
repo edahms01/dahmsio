@@ -10,6 +10,7 @@ export const ROUTE_PATHS = {
   home: "/",
   data: "/data/",
   technology: "/technology/",
+  ai: "/ai/",
   consulting: "/consulting/",
   about: "/about/",
   contact: "/contact/",

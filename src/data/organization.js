@@ -51,7 +51,7 @@ export const FOUNDER = {
 };
 
 // Full sub-service set from subservice-expansion-plan-v6.md, in each page's own order (Data,
-// Technology, Consulting Advisory, Consulting Talent) — was a curated shortlist of 6 generic
+// Technology, AI, Consulting Advisory, Consulting Talent) — was a curated shortlist of 6 generic
 // terms before the sub-service expansion.
 export const SERVICE_TYPES = [
   "Data Foundations",
@@ -61,7 +61,10 @@ export const SERVICE_TYPES = [
   "Custom Software Development",
   "Systems Integration",
   "Workflow Automation",
-  "AI Implementation",
+  "AI Workshops",
+  "AI Assistants & Tools",
+  "AI Automation",
+  "AI Transformation",
   "Assessment & Audit",
   "Strategy & Roadmap",
   "Product & Delivery",

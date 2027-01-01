@@ -64,6 +64,12 @@
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
+/* Scaled down so the rotated square's point-to-point width sits close to the other glyphs. */
+.iconGlyph.diamond {
+  border-radius: 4px;
+  transform: rotate(45deg) scale(0.82);
+}
+
 .title {
   font-family: var(--fd);
   font-weight: 520;

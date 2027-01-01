@@ -1,0 +1,76 @@
+.band {
+  position: relative;
+  z-index: 10;
+}
+
+/* Reaches 160px up into the section above and fades in at the top / out at the bottom, so
+   the canvas never ends hard against a neighbouring section. */
+.canvas {
+  z-index: -1;
+  top: -160px;
+  height: calc(100% + 160px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.35) 160px,
+    #000 380px,
+    #000 calc(100% - 200px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.35) 160px,
+    #000 380px,
+    #000 calc(100% - 200px),
+    transparent
+  );
+}
+
+/* Same width as every other section. */
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 40px var(--side-padding) 140px;
+}
+
+/* Heading and text share a top edge. */
+.grid {
+  display: grid;
+  grid-template-columns: var(--split-columns);
+  gap: var(--split-gap);
+  align-items: start;
+  margin-top: 18px;
+}
+
+.heading {
+  text-wrap: balance;
+}
+
+.text {
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 48ch;
+  margin: 0 0 32px;
+  text-wrap: pretty; /* no single word on the last line */
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .inner {
+    padding-bottom: 100px;
+  }
+}
+
+@media (min-width: 901px) {
+  .text {
+    margin-top: var(--beside-heading-text);
+  }
+}

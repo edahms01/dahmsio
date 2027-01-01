@@ -4,7 +4,7 @@ export const META = {
   path: ROUTE_PATHS.technology,
   title: "Tech Implementation | DahmsIO",
   description:
-    "DahmsIO builds technology that closes the gaps in your business: custom software, systems integration, workflow automation, and AI implementation.",
+    "DahmsIO builds technology that closes the gaps in your business: custom software, systems integration, and workflow automation, with AI built in where it helps.",
 };
 
 export const HERO = {
@@ -12,7 +12,7 @@ export const HERO = {
   heroPrefix: "Technology that closes the",
   heroAccent: "gaps in your business",
   heroSubcopy:
-    "We bring innovation into your business with new software and AI tools that work alongside the systems you already have.",
+    "We bring innovation into your business with new software and automation that work alongside the systems you already have.",
   primaryCtaLabel: "Scope a tech project",
 };
 
@@ -28,11 +28,18 @@ export const MOCKUP = {
 export const SUBSERVICE_GROUPS = [
   {
     eyebrow: "What we build",
-    heading: "Build, connect, automate, then add AI.",
+    heading: "Build, connect, and automate.",
     paragraphs: [
-      "Each step makes the next one more useful. Connected systems are easier to automate, and automated processes give AI something reliable to work with.",
-      "You don't need to start at the beginning. If you already run plenty of systems and need one piece added, like a connection, an automation, or AI, tell us where you are and we'll start there.",
+      "Each step makes the next one more useful. Software that fits your process is easier to connect, and connected systems are easier to automate.",
+      "You don't need to start at the beginning. If you already run plenty of systems and need one piece added, like a connection or an automation, tell us where you are and we'll start there.",
     ],
+    // Optional link line under the intro paragraphs, same shape as an item's crossLink.
+    link: {
+      before: "If the piece you'd like to add is AI, that's part of our ",
+      linkText: "AI services",
+      after: ".",
+      to: ROUTE_PATHS.ai,
+    },
     numbered: true,
     items: [
       {
@@ -55,6 +62,7 @@ export const SUBSERVICE_GROUPS = [
           "Everything from the screens your team uses to the database behind them, built to work together",
           "Web and mobile versions wherever your team needs them",
           "Built so new features can be added later",
+          "AI features built in where they'd help your team",
         ],
         // Footnote-style cross-link to a related sub-service on another page. Rendered as a
         // small italic aside beneath `body`, not part of the approved plan-doc copy — see
@@ -83,6 +91,7 @@ export const SUBSERVICE_GROUPS = [
           "New systems added cleanly, with everything you already run still working",
           "A single source of truth that all your systems share",
           "Fewer manual handoffs between tools and between people",
+          "Connected systems that AI can read from and work with when you're ready",
         ],
         // Footnote-style cross-link to a related sub-service on another page. Rendered as a
         // small italic aside beneath `body`, not part of the approved plan-doc copy — see
@@ -112,24 +121,12 @@ export const SUBSERVICE_GROUPS = [
           "Notifications and hand-offs that happen automatically at the right moment",
           "More time for your team to focus on work that needs their judgment",
         ],
-      },
-      {
-        number: "04",
-        id: "ai-implementation",
-        slug: "/technology/ai-implementation/",
-        title: "AI Implementation",
-        outcome: "AI that does real work inside your business.",
-        body: "Most AI talk is either overhyped or too vague to act on. We build the specific piece that helps: an assistant that knows your business and answers your team's questions, or a tool that takes action across your systems on its own. Before anything gets built, we'll tell you what's worth building and what isn't.",
-        symptoms: [
-          "Your team answers the same kind of question over and over, and most of the answer already lives in your systems",
-          "You want software that takes action across your tools, and stops when it should",
-          "You've been pitched AI more than once and want a plain answer on what's worth it for you",
-        ],
-        deliverables: [
-          "An assistant that knows your business's own information",
-          "Assistants that can take action in the tools you already use",
-          "The rules that link several steps into one process that runs on its own",
-        ],
+        crossLink: {
+          before: "Once a workflow runs on its own, AI can take on the more complex steps. That's ",
+          linkText: "AI Automation",
+          after: ".",
+          to: ROUTE_PATHS.ai,
+        },
       },
     ],
   },
@@ -163,7 +160,7 @@ export const PIPELINE = [
 ];
 
 export const CTA = {
-  heading: "Ready to build something that lasts?",
-  text: "You don't need to know what to build. Tell us the problem, and we'll design the technology that fixes it.",
-  buttonLabel: "Start a tech project",
+  heading: "Build the technology your future business needs to compete.",
+  text: "We'll assess your current systems against the direction of your market and map out the future state. Then we'll lead the work to outpace your competitors and keep you ahead.",
+  buttonLabel: "Speak to a partner",
 };

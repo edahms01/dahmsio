@@ -27,30 +27,20 @@
   padding-top: 100px;
 }
 
-/* See the comment in About.jsx above the CTA section. */
-.ctaCenterBetweenLines {
-  margin-bottom: 0;
-}
-
-/* Centered section header, matching InteriorPageTemplate's .pipelineHead (see About.jsx for
-   why this one section gets it). Smaller bottom margin than .pipelineHead's 52px — that was
-   tuned for the gap before a card grid; here it's followed by a paragraph, which already
-   carries its own top margin via .sectionText. */
-.sectionHeadCentered {
-  text-align: center;
-  margin-bottom: 8px;
-}
-
-/* How We Work's graphic + header/text pairing — graphic in the narrower left column, text
-   in the wider right column (mirrored from the source design, which put the graphic on the
-   right). Same shape as .hero's grid, different ratio since this isn't a page-opening
+/* How We Work's header/text + graphic pairing — text on the left, graphic on the right, so it alternates with Founder's Note below (photo left, text right).
+   Same shape as .hero's grid, different ratio since this isn't a page-opening
    headline. align-items:start top-aligns the heading with the graphic instead of centering
    it against the graphic's full height, matching .hero and .foundersNoteGrid. */
 .howWeWorkGrid {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 56px;
+  grid-template-columns: var(--split-columns);
+  gap: var(--split-gap);
   align-items: start;
+}
+
+/* Even lines, so the last word doesn't sit alone. */
+.howWeWorkHeading {
+  text-wrap: balance;
 }
 
 .sectionText {
@@ -79,11 +69,8 @@
    fixed left/right halves. */
 .backgroundColumns {
   column-count: 2;
-  column-gap: 40px;
-  margin-top: 20px;
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
+  column-gap: var(--split-gap);
+  margin-top: 40px;
 }
 
 .backgroundColumns .sectionText {
@@ -117,14 +104,10 @@
    .section shell in About.jsx, not a bespoke one — the padding is the same 70px every other
    section on the page uses. */
 
-/* Text column widened at the photo column's expense (0.85fr/1.15fr, tighter 44px gap) so the
-   letter gets more room now that the photo itself has shrunk (see .headshotImage) — the
-   photo still centers within its own column, just no longer exactly on the page's true left
-   half; a deliberate trade for a wider text column, per Eric's call. */
 .foundersNoteGrid {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 44px;
+  grid-template-columns: var(--split-columns);
+  gap: var(--split-gap);
   align-items: start;
 }
 
@@ -149,6 +132,33 @@
   font-size: 19px;
 }
 
+/* Same link treatment as FeatureCard's "View the ... page" links, one size down. */
+.portfolioLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--accent);
+}
+
+.portfolioLink span {
+  transition: transform 0.25s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .portfolioLink:hover span {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolioLink span {
+    transition: none;
+  }
+}
+
 /* Compact bulleted list, small type, tight spacing, no card/box — needs its own list-style
    override, since global.css strips it by default. */
 .credentials {
@@ -168,11 +178,11 @@
   margin-bottom: 0;
 }
 
-/* Plain photo, no window chrome. 45% of its grid column, centered via margin auto. */
+/* Plain photo, no window chrome, flush with the page's left edge. */
 .headshotImage {
   display: block;
-  width: 45%;
-  margin: 0 auto;
+  width: 100%;
+  max-width: 320px;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 16px;
@@ -192,3 +202,8 @@
   }
 }
 
+@media (min-width: 901px) {
+  .howWeWorkGrid > :last-child {
+    margin-top: var(--beside-heading-box);
+  }
+}

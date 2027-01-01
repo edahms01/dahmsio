@@ -26,71 +26,41 @@
 }
 
 .pipelineHead {
-  text-align: center;
   margin-bottom: 52px;
+}
+
+/* With an intro: heading on the left, intro on the right, sharing a top edge, like
+   ClosingSection. */
+.pipelineHeadSplit {
+  display: grid;
+  grid-template-columns: var(--split-columns);
+  gap: 24px var(--split-gap);
+  align-items: start;
+}
+
+.pipelineHeadSplit h2 {
+  text-wrap: balance;
+}
+
+/* Same size and color as the services intro (.intro in SubServiceSection.module.css). */
+.pipelineIntro {
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 62ch;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .pipelineHeadSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .pipelineGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-}
-
-.cta {
-  position: relative;
-  z-index: 10;
-  padding: 190px max(var(--side-padding), calc((100% - var(--max-cta)) / 2 + var(--side-padding)));
-}
-
-/* Reaches 160px up into the section above and fades in at the top / out at the bottom, so
-   the canvas never ends hard against a neighbouring section. */
-.ctaCanvas {
-  z-index: -1;
-  top: -160px;
-  height: calc(100% + 160px);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    rgba(0, 0, 0, 0.35) 160px,
-    #000 380px,
-    #000 calc(100% - 200px),
-    transparent
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    rgba(0, 0, 0, 0.35) 160px,
-    #000 380px,
-    #000 calc(100% - 200px),
-    transparent
-  );
-}
-
-.ctaInner {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-}
-
-/* Compound selector (.ctaInner .ctaHeading): global .sectionHeading sets margin: 0 at the
-   same specificity, so the extra ancestor class keeps this margin winning. */
-.ctaInner .ctaHeading {
-  font-size: clamp(32px, 6.4vw, 92px);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-  /* Two lines on every CTA heading: no ch cap (the old 14ch forced 3 lines on the longer
-     headings), balanced wrap so the two lines come out even. */
-  max-width: none;
-  text-wrap: balance;
-  margin: 0 auto 28px;
-}
-
-.ctaText {
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  max-width: 50ch;
-  margin: 0 auto 42px;
 }
 
 @media (max-width: 900px) {
@@ -102,5 +72,11 @@
 @media (max-width: 560px) {
   .pipelineGrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 901px) {
+  .pipelineIntro {
+    margin-top: var(--beside-heading-text);
   }
 }

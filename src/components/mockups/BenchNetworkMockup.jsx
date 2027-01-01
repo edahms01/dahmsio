@@ -1,7 +1,7 @@
 import styles from "./BenchNetworkMockup.module.css";
 
 // Ported from the Claude Design hero graphic (About.dc.html, project a37bbdf4) — a "bench"
-// of specialists wired into a single Product Manager hub, who in turn connects to "You".
+// of specialists wired into a single Engagement Partner hub, who in turn connects to "You".
 // Visualizes HOW_WE_WORK's "network, not a bottleneck" framing directly. Labels (specialist
 // roles, hub title, chip text, "You") come from about.js's BENCH_NETWORK as props; only
 // layout (x/y coordinates, stroke colors) stays local since that's presentation, not copy.
@@ -78,7 +78,7 @@ export default function BenchNetworkMockup({ specialists, hub, chip, youLabel })
         </div>
       </div>
 
-      {/* Nudged a few px right of the true midpoint so it clears the PM hub's ring instead
+      {/* Nudged a few px right of the true midpoint so it clears the hub's ring instead
           of overlapping it. */}
       <div className={styles.chip} style={{ left: `${(HUB.x + YOU.x) / 2 + 3}%`, top: `${HUB.y}%` }}>
         {chip.map((line) => (

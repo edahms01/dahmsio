@@ -3,7 +3,7 @@ import { ROUTE_PATHS } from "../routes.js";
 export const META = {
   path: ROUTE_PATHS.contact,
   title: "Contact | DahmsIO",
-  description: "Tell us about your data or technology challenge and we'll start planning your tech future.",
+  description: "Tell us about your data, technology, or AI challenge and we'll start planning your tech future.",
 };
 
 export const HERO = {
@@ -31,7 +31,7 @@ export const MOCKUP = {
 };
 
 export const FORM_INTRO =
-  "Send us a message below about your business problem, goal, or idea, and a specialist will be in touch. If you'd rather email, write to us at";
+  "Send us a message about your business problem, goal, or idea, and a specialist will be in touch. If you'd rather email, write to us at";
 
 export const FIELDS = {
   companyName: { name: "companyName", label: "Company Name", required: true, type: "text" },
@@ -48,7 +48,7 @@ export const FIELDS = {
     label: "Services You're Interested In",
     required: false,
     type: "checkboxGroup",
-    options: ["Data Intelligence", "Tech Implementation", "Data & Tech Consulting"],
+    options: ["Data Intelligence", "Tech Implementation", "AI Services", "Data & Tech Consulting"],
   },
   budget: {
     name: "budget",

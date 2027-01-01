@@ -50,6 +50,7 @@ export const SUBSERVICE_GROUPS = [
   {
     eyebrow: "What we do",
     heading: "We build that trust, one stage at a time.",
+    headingOneLine: true,
     paragraphs: [
       "You shouldn't need a translator to understand your own business. We give the data spread across your systems one reliable home. Every report, forecast, and model is built on that foundation, and that's what turns your data into intelligence you can act on.",
     ],
@@ -143,9 +144,9 @@ export const SUBSERVICE_GROUPS = [
         crossLink: {
           before:
             "Letting your team ask the model questions in plain English is part of ",
-          linkText: "AI Implementation",
+          linkText: "AI Assistants & Tools",
           after: ".",
-          to: "/technology/",
+          to: ROUTE_PATHS.ai,
         },
       },
     ],
@@ -185,5 +186,5 @@ export const PIPELINE = [
 export const CTA = {
   heading: "Ready to turn your data into intelligence?",
   text: "Tell us where your data lives today. We'll show you the quickest way to numbers you can rely on.",
-  buttonLabel: "Start a data project",
+  buttonLabel: "Speak to a partner",
 };

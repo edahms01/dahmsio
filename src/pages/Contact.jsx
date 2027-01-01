@@ -170,18 +170,14 @@ export default function Contact() {
             <p className={styles.successText}>{SUCCESS.text}</p>
           </Reveal>
         ) : (
-          <Reveal className={styles.formCard}>
-            <p className={styles.formIntro}>
-              {FORM_INTRO} <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
-            </p>
-
+          <Reveal>
             <form
               name="contact"
               method="POST"
               data-netlify="true"
               netlify-honeypot="bot-field"
               onSubmit={handleSubmit}
-              className={styles.form}
+              className={styles.formCard}
             >
               <input type="hidden" name="form-name" value="contact" />
               {/* No visible Subject field — Netlify Forms reads a field named "subject" for the
@@ -196,44 +192,57 @@ export default function Contact() {
                 </label>
               </p>
 
-              <h2 className={styles.sectionLabel}>{BUSINESS_INFO_HEADING}</h2>
+              <p className={styles.formIntro}>
+                {FORM_INTRO} <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
+              </p>
 
-              <div className={styles.row2}>
-                <Field def={FIELDS.companyName} value={values.companyName} onChange={handleChange} />
-                <Field def={FIELDS.website} value={values.website} onChange={handleChange} />
+              <div className={styles.group}>
+                <h2 className={styles.sectionLabel}>{BUSINESS_INFO_HEADING}</h2>
+                <div className={styles.groupFields}>
+                  <div className={styles.row2}>
+                    <Field def={FIELDS.companyName} value={values.companyName} onChange={handleChange} />
+                    <Field def={FIELDS.website} value={values.website} onChange={handleChange} />
+                  </div>
+                  <Field def={FIELDS.location} value={values.location} onChange={handleChange} />
+                </div>
               </div>
-              <Field def={FIELDS.location} value={values.location} onChange={handleChange} />
 
-              <h2 className={styles.sectionLabel}>{PROJECT_DETAILS_HEADING}</h2>
-
-              <Field def={FIELDS.services} value={values.services} onChange={handleChange} />
-              <Field def={FIELDS.budget} value={values.budget} onChange={handleChange} />
-
-              <h2 className={styles.sectionLabel}>{CONTACT_INFO_HEADING}</h2>
-
-              <div className={styles.row2}>
-                <Field def={FIELDS.firstName} value={values.firstName} onChange={handleChange} />
-                <Field def={FIELDS.lastName} value={values.lastName} onChange={handleChange} />
+              <div className={styles.group}>
+                <h2 className={styles.sectionLabel}>{PROJECT_DETAILS_HEADING}</h2>
+                <div className={styles.groupFields}>
+                  <Field def={FIELDS.services} value={values.services} onChange={handleChange} />
+                  <Field def={FIELDS.budget} value={values.budget} onChange={handleChange} />
+                </div>
               </div>
-              <Field def={FIELDS.email} value={values.email} onChange={handleChange} />
-              <Field def={FIELDS.message} value={values.message} onChange={handleChange} />
 
-              {status === "error" && (
-                <p className={styles.errorText}>
-                  {ERROR_TEXT} <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
-                </p>
-              )}
+              <div className={styles.group}>
+                <h2 className={styles.sectionLabel}>{CONTACT_INFO_HEADING}</h2>
+                <div className={styles.groupFields}>
+                  <div className={styles.row2}>
+                    <Field def={FIELDS.firstName} value={values.firstName} onChange={handleChange} />
+                    <Field def={FIELDS.lastName} value={values.lastName} onChange={handleChange} />
+                  </div>
+                  <Field def={FIELDS.email} value={values.email} onChange={handleChange} />
+                  <Field def={FIELDS.message} value={values.message} onChange={handleChange} />
 
-              <PrimaryButton type="submit" size="lg" disabled={status === "submitting"}>
-                {status === "submitting" ? SUBMITTING_LABEL : SUBMIT_LABEL}
-              </PrimaryButton>
+                  {status === "error" && (
+                    <p className={styles.errorText}>
+                      {ERROR_TEXT} <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
+                    </p>
+                  )}
+
+                  <PrimaryButton type="submit" size="lg" disabled={status === "submitting"}>
+                    {status === "submitting" ? SUBMITTING_LABEL : SUBMIT_LABEL}
+                  </PrimaryButton>
+                </div>
+              </div>
             </form>
           </Reveal>
         )}
       </section>
 
       <section className={styles.engagementSection}>
-        <Reveal className={styles.engagementHead}>
+        <Reveal>
           <div className="eyebrow" style={{ marginBottom: 14 }}>
             {ENGAGEMENT.eyebrow}
           </div>
@@ -248,11 +257,13 @@ export default function Contact() {
 
       <section className={styles.faqSection}>
         <Reveal duration={900}>
-          <div className="eyebrow" style={{ textAlign: "center" }}>
+          <div className="eyebrow" style={{ marginBottom: 14 }}>
             {FAQ_EYEBROW}
           </div>
-          <h2 className={`sectionHeading ${styles.faqHeading}`}>{FAQ_HEADING}</h2>
-          <FaqAccordion items={FAQ} />
+          <div className={styles.split}>
+            <h2 className="sectionHeading">{FAQ_HEADING}</h2>
+            <FaqAccordion items={FAQ} />
+          </div>
         </Reveal>
       </section>
     </Layout>

@@ -224,7 +224,7 @@ export const PIPELINE = [
 ];
 
 export const CTA = {
-  heading: "Ready to decide what's next?",
-  text: "Tell us what's holding your business back and we'll work out whether you need advice, extra hands, or both.",
-  buttonLabel: "Start a consulting project",
+  heading: "Add a strategic partner to your leadership team.",
+  text: "Setting a vision for data, technology, and AI takes executive experience, and a full-time hire is a big commitment. We work alongside you for as long as needed, define the strategy with you, and lead the transformation, bringing in specialists when the time is right.",
+  buttonLabel: "Speak to a partner",
 };

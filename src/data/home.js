@@ -25,7 +25,7 @@ export const HERO = {
 
 
 export const SERVICES_EYEBROW = "What we do";
-export const SERVICES_HEADING = "Three ways we move your business forward.";
+export const SERVICES_HEADING = "Four ways we move your business forward.";
 
 export const METHODOLOGY_EYEBROW = "How we work";
 export const METHODOLOGY_HEADING = "Check-ins before every phase, so nothing surprises you.";
@@ -54,18 +54,26 @@ export const SERVICES = [
       "Custom Software Development",
       "Systems Integration",
       "Workflow Automation",
-      "AI Implementation",
     ],
     href: ROUTE_PATHS.technology,
     linkLabel: "View the Technology page",
     icon: "circle",
   },
   {
+    title: "AI Services",
+    description:
+      "We train your team, build AI into your tools and workflows, and lead full transformations around AI.",
+    bullets: ["AI Workshops", "AI Assistants & Tools", "AI Automation", "AI Transformation"],
+    href: ROUTE_PATHS.ai,
+    linkLabel: "View the AI page",
+    icon: "diamond",
+  },
+  {
     title: "Data & Tech Consulting",
     description: "Advice on what to do next and experienced people to join your team.",
-    // 5 bullets here vs. 4 on the Data/Technology cards above — Consulting has 5
-    // sub-services (3 Advisory + 2 Talent) and Eric's call was to list all of them rather
-    // than force a 4-item match with the other two cards.
+    // 5 bullets here vs. 3 or 4 on the cards above — Consulting has 5 sub-services
+    // (3 Advisory + 2 Talent) and Eric's call was to list all of them rather than force a
+    // match with the other cards.
     bullets: [
       "Assessment & Audit",
       "Strategy & Roadmap",
@@ -132,7 +140,7 @@ export const PRINCIPLES = {
 };
 
 export const CTA = {
-  heading: "Where do you want to be next year?",
-  text: "Tell us what's slowing your business down and one of our specialists will come back with how we'd approach it. There's no obligation to go further.",
-  buttonLabel: "Send a message",
+  heading: "Define the next evolution of your business.",
+  text: "If you know the business needs to evolve but not yet how, we can help. We'll assess where you stand today, recommend where to take the company, and build the strategy and the team to deliver it.",
+  buttonLabel: "Speak to a partner",
 };

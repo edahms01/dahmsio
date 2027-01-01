@@ -50,7 +50,7 @@ export const HOW_WE_WORK = {
     "Very few people are expert in infrastructure, data science, software engineering, and product development combined. We build each team from a vetted network of specialists, chosen for the work in front of us. You get the right people for the problem, and one person accountable for the whole project.",
 };
 
-// Text content for BenchNetworkMockup (the "bench of specialists -> PM hub -> You" graphic
+// Text content for BenchNetworkMockup (the "bench of specialists -> engagement partner hub -> You" graphic
 // in HOW_WE_WORK's section). Layout (x/y coordinates, stroke colors) stays a local constant
 // in the component itself since that's presentation, not copy; only the labels live here.
 export const BENCH_NETWORK = {
@@ -63,7 +63,7 @@ export const BENCH_NETWORK = {
     { code: "SC", line1: "Security", line2: "Specialist" },
     { code: "DO", line1: "DevOps", line2: "Engineer" },
   ],
-  hub: { badge: "PM", title: "Product Manager", subtitle: ["Your single", "point of contact"] },
+  hub: { badge: "EP", title: "Engagement Partner", subtitle: ["Your single", "point of contact"] },
   chip: ["Discovery · Vision", "Strategy · Roadmap"],
   youLabel: "You",
 };
@@ -88,6 +88,7 @@ export const FOUNDERS_NOTE = {
   // omitted here since the page-wide "no em dash" constraint takes precedence over that one
   // styling choice.
   signature: "Eric Dahms, Founder",
+  portfolio: { label: "View my portfolio", href: "https://eric.dahms.io" },
   credentials: [
     "MSc International Economics, University of Essex",
     "BSc Marketing & Information Technology, Bentley University",
@@ -97,7 +98,7 @@ export const FOUNDERS_NOTE = {
 };
 
 export const CTA = {
-  heading: "Ready to work together?",
-  text: "Good partnerships start with a conversation. Tell us about your business and where you want to take it.",
-  buttonLabel: "Get in touch",
+  heading: "Work with us.",
+  text: "You'll deal with one person who learns your company in depth and brings in the right specialists as your plans grow.",
+  buttonLabel: "Speak to a partner",
 };

@@ -8,18 +8,7 @@
 
 .heading {
   max-width: 26ch;
-}
-
-/* Centers the group eyebrow + heading, matching every other centered section head across the
-   site. .heading keeps its 26ch cap for readability at this size, so it needs its own
-   margin:auto to actually center as a block under text-align alone. */
-.groupHeadCentered {
-  text-align: center;
-}
-
-.groupHeadCentered .heading {
-  margin-left: auto;
-  margin-right: auto;
+  text-wrap: balance;
 }
 
 .intro {
@@ -30,37 +19,47 @@
   margin: 20px 0 0;
 }
 
-/* Centers the intro paragraph block under the centered heading above, while keeping the
-   paragraph text itself left-aligned for readability (ragged-center text is harder to read
-   across multiple lines than a short centered heading is). */
-.introCentered {
-  text-align: left;
+/* Every page's services section: left-aligned intro text on the left, the list on its right,
+   under the heading. Stacks below 1200px, where the list column would get too narrow
+   to keep each row's one-line outcome on one line. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px var(--split-gap);
+  align-items: start;
+  margin-top: 56px;
 }
 
-.introCentered .intro {
-  margin-left: auto;
-  margin-right: auto;
+.introCol .intro:first-child {
+  margin-top: 0;
 }
 
-/* 90% width, centered — narrower than the full section so the accordion rows read as part of
-   the centered heading/intro above them, on Data/Technology/Consulting's shared first section. */
+@media (min-width: 1200px) {
+  .split {
+    grid-template-columns: var(--split-columns);
+  }
+}
+
 .accordion {
   display: flex;
   flex-direction: column;
-  gap: 0;
-  margin-top: 56px;
-  width: 90%;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 /* Hairline-separated rows. The open row picks up a fill-lo background (:has on the
    aria-expanded header, so no markup or JS change). */
 .row {
+  --row-pad: 8px;
+  --number-col: 20px;
+  --number-gap: 10px;
+  --text-inset: var(--row-pad);
   border-bottom: 1px solid var(--surface-border-lo);
   border-radius: 0;
   transition: background 0.25s var(--ease-out);
   scroll-margin-top: 100px;
+}
+
+.numbered {
+  --text-inset: calc(var(--row-pad) + var(--number-col) + var(--number-gap));
 }
 
 .rowWrap:first-child .row {
@@ -77,13 +76,15 @@
   }
 }
 
+/* Title line: number, title, toggle. The outcome sits on its own line below, spanning to the
+   row's right edge so it stays on one line. */
 .header {
   width: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 26px 28px;
+  gap: 4px 16px;
+  padding: 16px var(--row-pad);
   background: none;
   border: none;
   cursor: pointer;
@@ -91,13 +92,9 @@
   color: var(--text);
 }
 
-.headerMain {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 6px 20px;
-  flex: 1;
-  min-width: 0;
+.numbered .header {
+  grid-template-columns: var(--number-col) minmax(0, 1fr) auto;
+  column-gap: var(--number-gap);
 }
 
 .number {
@@ -105,32 +102,66 @@
   font-weight: 500;
   font-size: 12px;
   color: var(--accent);
-  flex-shrink: 0;
 }
 
 .title {
   font-family: var(--fd);
   font-weight: 520;
-  font-size: 24px;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  flex-shrink: 1;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   min-width: 0;
 }
 
 .outcome {
-  font-size: 15.5px;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--text-secondary);
 }
 
-.toggleLabel {
-  font-family: var(--fm);
-  font-weight: 500;
-  font-size: 12px;
-  letter-spacing: 0.08em;
+.numbered .outcome {
+  grid-column: 2 / -1;
+}
+
+.toggle {
+  grid-row: 1;
+  grid-column: -2 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--accent);
+}
+
+.toggleLabel {
+  font-family: var(--fb);
+  font-weight: 500;
+  font-size: 14px;
   white-space: nowrap;
+}
+
+/* Points down when closed, up when open. */
+.chevron {
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.header[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
 }
 
 /* 0fr/1fr grid-template-rows trick — animates to and from an unknown content height without
@@ -156,11 +187,26 @@
   min-height: 0;
 }
 
+/* Panel text lines up with the title above it. Padding sits on the children, since padding on
+   .panelInner would keep the collapsed row from closing fully. */
+.panelInner > * {
+  padding-left: var(--text-inset);
+  padding-right: var(--row-pad);
+}
+
+.panelInner > :first-child {
+  padding-top: 8px;
+}
+
+.panelInner > :last-child {
+  padding-bottom: 24px;
+}
+
 .body {
   font-size: 15px;
   line-height: 1.65;
   color: var(--text-secondary);
-  margin: 0 28px 24px;
+  margin: 0 0 24px;
 }
 
 /* Footnote-style cross-link aside, appended after `body` in the panel. No caption/small token
@@ -173,7 +219,7 @@
   line-height: 1.6;
   font-style: italic;
   color: var(--text-muted2);
-  margin: -12px 28px 24px;
+  margin: -12px 0 24px;
 }
 
 .asideLink {
@@ -190,7 +236,7 @@
 }
 
 .listBlock {
-  margin: 0 28px 24px;
+  margin: 0 0 24px;
 }
 
 .listLabel {
@@ -223,34 +269,22 @@
 }
 
 .cta {
-  margin: 0 28px 28px;
+  margin: 0;
 }
 
-@media (max-width: 560px) {
-  .header {
-    padding: 22px 20px;
-  }
-
-  .body,
-  .aside,
-  .listBlock,
-  .cta {
-    margin-left: 20px;
-    margin-right: 20px;
-  }
-}
-
-/* Narrow phones: stack the toggle label under the title/outcome instead of squeezing the
-   title into a one-word-per-line column beside it. */
+/* Phones: chevron only, and text runs the full row width instead of sitting under the title. */
 @media (max-width: 480px) {
-  .header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+  .row,
+  .numbered {
+    --row-pad: 12px;
+    --text-inset: 12px;
   }
 
-  .headerMain {
-    width: 100%;
-    flex: none;
+  .toggleLabel {
+    display: none;
+  }
+
+  .numbered .outcome {
+    grid-column: 1 / -1;
   }
 }

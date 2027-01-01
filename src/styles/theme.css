@@ -38,6 +38,15 @@
   --max-cta: 1100px;
   --side-padding: 40px;
 
+  /* Two-column sections: text on the left, list, cards, text, or a graphic on the right. Every
+     section uses these, so the right-hand column starts at the same point down the page. */
+  --split-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  --split-gap: 48px;
+  /* A section heading's capitals start a little below the top of its line box. These nudge what
+     sits beside it down to match: body text, and boxes or rules. */
+  --beside-heading-text: 3px;
+  --beside-heading-box: 12px;
+
   --radius-card: 22px;
   --radius-step: 18px;
   --radius-button: 999px;

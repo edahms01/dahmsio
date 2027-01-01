@@ -193,6 +193,13 @@
   background: var(--accent);
 }
 
+/* Narrowest desktop widths: tighter link padding keeps six links and the CTA on one line. */
+@media (max-width: 920px) {
+  .link {
+    padding: 0 10px;
+  }
+}
+
 @media (max-width: 860px) {
   .nav {
     width: calc(100% - 28px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
