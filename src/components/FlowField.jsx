@@ -66,6 +66,19 @@ function accentRgb() {
   return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
 }
 
+// How far past each edge the lines live, so they're already moving when they come into view.
+const marginFor = (w) => Math.min(160, w * 0.12);
+
+// Starts a line anywhere on the canvas, with the same chance everywhere. The flow drifts right and
+// most lines end before crossing, so favouring one side would leave the other one bare.
+function place(p, w, h) {
+  const m = marginFor(w);
+  p.x = -m + Math.random() * (w + 2 * m);
+  p.y = -m + Math.random() * (h + 2 * m);
+  p.life = 90 + Math.random() * 240;
+  return p;
+}
+
 function step(ctx, st, t, rgb) {
   const { w, h } = st;
   ctx.globalCompositeOperation = "destination-out";
@@ -78,6 +91,7 @@ function step(ctx, st, t, rgb) {
   const sc = 0.0017;
   const zt = t * 0.035;
   const R = 2 * 120 * 120;
+  const m = marginFor(w);
   const off = st.variant === "cta" ? 50 : 0;
   for (let pass = 0; pass < 2; pass++) {
     ctx.beginPath();
@@ -102,11 +116,7 @@ function step(ctx, st, t, rgb) {
       p.x = nx;
       p.y = ny;
       p.life -= 1;
-      if (p.life < 0 || nx < -20 || nx > w + 20 || ny < -20 || ny > h + 20) {
-        p.x = Math.random() < 0.65 ? -8 : Math.random() * w;
-        p.y = Math.random() * h;
-        p.life = 90 + Math.random() * 240;
-      }
+      if (p.life < 0 || nx < -m || nx > w + m || ny < -m || ny > h + m) place(p, w, h);
     }
     ctx.strokeStyle = pass ? `rgba(${rgb},0.35)` : "rgba(238,234,223,0.14)";
     ctx.lineWidth = pass ? 1.2 : 0.8;
@@ -115,13 +125,9 @@ function step(ctx, st, t, rgb) {
 }
 
 function makeParts(w, h) {
-  const n = Math.min(1500, Math.round((w * h) / 900));
-  return Array.from({ length: n }, () => ({
-    x: Math.random() * w,
-    y: Math.random() * h,
-    life: 90 + Math.random() * 240,
-    k: Math.random() < 0.06 ? 1 : 0,
-  }));
+  const m = marginFor(w);
+  const n = Math.min(1500, Math.round(((w + 2 * m) * (h + 2 * m)) / 900));
+  return Array.from({ length: n }, () => place({ k: Math.random() < 0.06 ? 1 : 0 }, w, h));
 }
 
 export default function FlowField({ variant = "hero", className = "" }) {
