@@ -80,7 +80,9 @@ export default function SubServiceSection({ groups, ctaLabel }) {
     });
 
     const row = document.getElementById(id);
-    row?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    // Read directly: on a pre-rendered page the hook is still false when this runs.
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     // Runs once on mount to honor a deep link (e.g. from cold-email/outreach copy). Later
     // in-page toggles are handled by toggle()/history.replaceState below, not this effect.
     // eslint-disable-next-line react-hooks/exhaustive-deps
