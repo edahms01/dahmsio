@@ -12,17 +12,17 @@
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0,
-    rgba(0, 0, 0, 0.35) 160px,
-    #000 380px,
-    #000 calc(100% - 200px),
+    rgba(0, 0, 0, 0.35) 110px,
+    #000 210px,
+    #000 calc(100% - 120px),
     transparent
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0,
-    rgba(0, 0, 0, 0.35) 160px,
-    #000 380px,
-    #000 calc(100% - 200px),
+    rgba(0, 0, 0, 0.35) 110px,
+    #000 210px,
+    #000 calc(100% - 120px),
     transparent
   );
 }
